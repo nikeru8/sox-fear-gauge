@@ -1,0 +1,6 @@
+model,vendor,A,B,C,confidence,lean
+Claude Opus 5.5,Anthropic,20,25,55,中,C
+GPT-6 Astra,OpenAI,25,20,55,中,C
+Gemini 4 Argon,Google,25,20,55,中,C
+Grok 4.7,xAI,26,17,57,中,C
+Kimi K3.1 Pro,Moonshot,30,15,55,中,C

@@ -1,0 +1,17 @@
+:root{color-scheme:light dark;
+  --font-anthropic-sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --font-anthropic-serif:"Songti TC","Noto Serif TC","PMingLiU",Georgia,serif;
+  --color-fg:light-dark(#1f1e1c,#ece9e2);--color-fg-muted:light-dark(#6b675f,#a5a097);
+  --color-bg:light-dark(#faf9f5,#1c1b19);--color-panel:light-dark(#ffffff,#262523);
+  --color-border-line:light-dark(#e4e0d6,#3a3835);--color-ok:light-dark(#2f7d4f,#6cc08f);
+  --color-warn:light-dark(#a8741a,#d9a955);--color-bad:light-dark(#b3261e,#ef7f76);
+  --cds-font-size-caption:.8125rem;--cds-font-size-body:.9375rem;--cds-font-size-heading:1.125rem;--cds-font-size-title:1.875rem;
+  --cds-font-weight-medium:600;--cds-gap-xs:.25rem;--cds-gap-sm:.5rem;--cds-gap-md:1rem;--cds-gap-lg:1.5rem;--cds-gap-xl:2.5rem;
+  --cds-pad-xs:.25rem;--cds-pad-sm:.5rem;--cds-pad-md:.75rem;--cds-pad-lg:1.25rem;--cds-radius:.5rem;--cds-dur-slow:.3s;
+  --cds-chart-muted:light-dark(#a8a39a,#77736b);--cds-chart-grid:light-dark(#ece9e1,#33312e);--cds-chart-axis:light-dark(#b8b3a8,#5c5953);
+  --cds-chart-reference:light-dark(#6b675f,#a5a097);--cds-text-secondary:var(--color-fg-muted);
+  --cds-surface-popover:var(--color-panel);--cds-border:var(--color-border-line);--cds-shadow-popover:0 4px 16px rgb(0 0 0 / .14)}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+#dash-root{padding:1.5rem 16px 3rem}
+.dash-skeleton{opacity:.45}
+.site-foot{max-width:72rem;margin:2.5rem auto 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}

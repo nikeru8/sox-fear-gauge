@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>費半恐慌度判讀</title>
+<meta name="description" content="費半恐慌度到 98 之後的歷史回測、相似時間點與五家模型判讀。只供研究參考，不是投資建議。">
+<link rel="stylesheet" href="theme.css">
+<style>
+.sx{--sx-acc:var(--sx-c0,var(--color-fg));--sx-A:var(--sx-c1,var(--cds-chart-muted));--sx-B:var(--sx-c2,var(--color-fg));--sx-C:var(--sx-c3,var(--color-fg-muted));
+  max-width:72rem;margin-inline:auto;display:flex;flex-direction:column;gap:var(--cds-gap-xl);
+  font-family:var(--font-anthropic-sans);color:var(--color-fg);line-height:1.55}
+.sx .sx-v{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.sx [data-dash-source-state=empty]{color:transparent}
+.sx [data-dash-source-state=refreshing]{opacity:.5;transition:opacity var(--cds-dur-slow)}
+.sx-head{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.sx-title{margin:0;font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.2}
+.sx-lede{margin:0;font-size:var(--cds-font-size-heading);line-height:1.6;max-width:48em}
+.sx-cap{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.sx-sec{display:flex;flex-direction:column;gap:var(--cds-gap-md);scroll-margin-top:var(--cds-gap-lg)}
+.sx-h2{margin:0;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);line-height:1.45}
+.sx-note{margin:0;font-size:var(--cds-font-size-body);color:var(--color-fg-muted);max-width:56em}
+.sx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:var(--cds-gap-md)}
+.sx-card{container-type:inline-size;min-width:0;display:flex;flex-direction:column;gap:var(--cds-gap-sm);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.sx-h3{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);line-height:1.45}
+.sx-h4{margin:0;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);color:var(--color-fg)}
+.sx-subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--cds-gap-md) var(--cds-gap-lg)}
+.sx-sub{min-width:0;display:flex;flex-direction:column;gap:var(--cds-gap-xs)}
+.sx-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:var(--cds-gap-md)}
+.sx-tile{min-width:0;display:flex;flex-direction:column;gap:var(--cds-gap-xs);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.sx-tile-k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.sx-tile-v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.15}
+.sx-tile-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.sx .sx-bad{color:var(--color-bad)}
+.sx-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.sx-key{display:inline-flex;align-items:center;gap:.375rem}
+.sx-sw{display:inline-block;flex:none;width:.75rem;height:.75rem;border-radius:2px;background:var(--sx-sw,var(--cds-chart-muted))}
+.sx-sw.sx-ln{width:1rem;height:2px;border-radius:1px}
+.sx-sw.sx-dt{width:.625rem;height:.625rem;border-radius:50%}
+.sx-sw.sx-dash{width:1rem;height:0;border-radius:0;background:none;border-top:1px dashed var(--cds-chart-reference)}
+.sx-c-acc{--sx-sw:var(--sx-acc)}.sx-c-A{--sx-sw:var(--sx-A)}.sx-c-B{--sx-sw:var(--sx-B)}.sx-c-C{--sx-sw:var(--sx-C)}
+.sx-c-fg{--sx-sw:var(--color-fg)}.sx-c-mut{--sx-sw:var(--cds-chart-muted)}
+.sx-faint{opacity:.35}
+.sx-mark{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--sx-acc);vertical-align:.05em}
+/* tables */
+.sx-tbox{overflow-x:auto;max-width:100%}
+.sx-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.sx-table th,.sx-table td{padding:var(--cds-pad-xs) var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap;vertical-align:top}
+.sx-table th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);vertical-align:bottom}
+.sx-table .sx-l{text-align:left}
+.sx-sticky th:first-child,.sx-sticky td:first-child{position:sticky;left:0;z-index:1;background:var(--color-panel)}
+.sx-wrap th,.sx-wrap td{white-space:normal}
+.sx-table td.sx-f-fact{min-width:16em}
+.sx-table td.sx-f-when,.sx-table td.sx-f-category{white-space:nowrap}
+.sx .sx-pos{color:var(--color-ok)}
+.sx .sx-neg{color:var(--color-bad)}
+.sx-table td.sx-na{color:var(--color-fg-muted)}
+.sx-sig td:first-child::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.375rem;vertical-align:.05em;background:transparent}
+.sx-sig tr.sx-first td:first-child::before{background:var(--sx-acc)}
+.sx-sig tr.sx-first td{font-weight:var(--cds-font-weight-medium)}
+.sx-table tr.sx-nowrow td{font-weight:var(--cds-font-weight-medium);background:var(--color-bg);background:color-mix(in srgb,var(--sx-acc) 12%,var(--color-panel))}
+.sx-table td.sx-sc{text-align:center;font-weight:var(--cds-font-weight-medium);min-width:2.5em}
+.sx-table td.sx-sc-A{background:color-mix(in srgb,var(--sx-A) 26%,transparent)}
+.sx-table td.sx-sc-B{background:color-mix(in srgb,var(--sx-B) 26%,transparent)}
+.sx-table td.sx-sc-C{background:color-mix(in srgb,var(--sx-C) 26%,transparent)}
+.sx-dims th{text-align:center}
+.sx-dims th:first-child{text-align:left}
+.sx-table td.sx-to-A{box-shadow:inset 3px 0 0 var(--sx-A);padding-left:var(--cds-pad-md)}
+.sx-table td.sx-to-B{box-shadow:inset 3px 0 0 var(--sx-B);padding-left:var(--cds-pad-md)}
+.sx-chip{display:inline-flex;align-items:center;gap:.375rem;padding:0 var(--cds-pad-sm);border:1px solid var(--color-border-line);border-radius:999px;white-space:nowrap;line-height:1.7;color:var(--color-fg)}
+.sx-chip.sx-dotc::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--sx-chip,var(--cds-chart-muted))}
+.sx-t-A{--sx-chip:var(--sx-A)}.sx-t-B{--sx-chip:var(--sx-B)}.sx-t-C{--sx-chip:var(--sx-C)}
+.sx-chip.sx-cf2{color:var(--color-fg-muted)}
+.sx-chip.sx-cf1{color:var(--color-fg-muted);border-style:dashed}
+@container (max-width: 40rem){
+  .sx-stack thead{display:none}
+  .sx-stack tr{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cds-gap-xs) var(--cds-gap-sm);padding:var(--cds-pad-sm) 0;border-bottom:1px solid var(--color-border-line)}
+  .sx-stack td{border:0;padding:0;white-space:normal;order:1}
+  .sx-stack td.sx-f-fact{order:2;flex:1 1 100%;min-width:0}
+  .sx-stack td.sx-f-event{flex:1 1 0;min-width:10em}
+  .sx-stack td.sx-f-toward_2025,.sx-stack td.sx-f-toward_2000{order:2;flex:1 1 100%;padding-left:var(--cds-pad-md)}
+}
+/* charts */
+.sx-chart{position:relative;width:100%;min-width:0}
+.sx-chart svg{display:block;overflow:visible}
+.sx-chart text{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);fill:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.sx-chart text.sx-tv,.sx-chart text.sx-ann{fill:var(--color-fg)}
+.sx-chart text.sx-tv{font-weight:var(--cds-font-weight-medium)}
+.sx-chart .sx-halo{paint-order:stroke;stroke:var(--color-panel);stroke-width:3px;stroke-linejoin:round}
+.sx-chart .sx-gl{stroke:var(--cds-chart-grid);stroke-width:1}
+.sx-chart .sx-al{stroke:var(--cds-chart-axis);stroke-width:1}
+.sx-chart .sx-ref{stroke:var(--cds-chart-reference);stroke-width:1;stroke-dasharray:4 3}
+.sx-chart .sx-line{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sx-chart .sx-line.sx-thin{stroke-width:1}
+.sx-chart .sx-line.sx-strong{stroke-width:2.5}
+.sx-chart .sx-ring{stroke:var(--color-panel);stroke-width:2}
+.sx-chart .sx-cross{stroke:var(--cds-chart-axis);stroke-width:1}
+.sx-chart .sx-hl{fill:none;stroke:var(--color-fg);stroke-width:1.5}
+.sx-chart .sx-hit{fill:transparent;pointer-events:all}
+.sx-chart .sx-band{fill:var(--cds-chart-grid);opacity:.6}
+.sx-chart .sx-zone{fill:var(--cds-chart-grid);opacity:.55}
+.sx-chart .sx-dumb{stroke:var(--cds-chart-muted);stroke-width:2;stroke-linecap:round}
+.sx-chart .sx-lead{stroke:var(--cds-chart-axis);stroke-width:1}
+.sx-chart .sx-pt{opacity:.35}
+.sx-h-now{min-height:378px}.sx-h-hist{min-height:228px}.sx-h-dumb{min-height:186px}.sx-h-tw{min-height:166px}
+.sx-h-paths{min-height:274px}.sx-h-scatter{min-height:288px}.sx-h-judges{min-height:214px}
+.sx-failed{display:flex;align-items:center;justify-content:center;gap:var(--cds-gap-xs);min-height:inherit;height:100%;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.sx-failed::before{content:"";flex:none;width:.375rem;height:.375rem;border-radius:50%;background:var(--color-bad)}
+.sx-tip{position:absolute;z-index:3;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.5}
+.sx-tip-h{color:var(--cds-text-secondary)}
+.sx-tip-r{display:flex;align-items:center;gap:.375rem}
+.sx .sx-tip-r b{font-weight:var(--cds-font-weight-medium)}
+.sx-tip-r span{color:var(--cds-text-secondary)}
+.sx-tip-k{display:inline-block;flex:none;width:.75rem;height:2px;border-radius:1px}
+/* method */
+.sx-method{border-top:1px solid var(--color-border-line);padding-top:var(--cds-pad-md)}
+.sx-method>summary{cursor:pointer;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.sx-method-body{display:flex;flex-direction:column;gap:var(--cds-gap-sm);padding-top:var(--cds-pad-sm);font-size:var(--cds-font-size-body);max-width:56em}
+.sx-dl{margin:0}
+.sx-dl dt{margin-top:var(--cds-gap-sm);font-weight:var(--cds-font-weight-medium)}
+.sx-dl dd{margin:0;color:var(--color-fg-muted)}
+.sx-ul{margin:0;padding-left:1.25em;color:var(--color-fg-muted)}
+/* scenarios explainer and downside card */
+.sx a.sx-jump{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);text-decoration:underline;text-decoration-color:var(--color-border-line);text-underline-offset:3px}
+.sx a.sx-jump:hover{color:var(--color-fg)}
+#sx-scen,#sx-down{scroll-margin-top:var(--cds-gap-lg)}
+.sx-table.sx-scen{min-width:40rem}
+.sx-table.sx-out{min-width:38rem}
+.sx-table td.sx-f-item,.sx-table td.sx-f-model{white-space:nowrap;font-weight:var(--cds-font-weight-medium)}
+.sx-table th.sx-th-A,.sx-table th.sx-th-B,.sx-table th.sx-th-C{color:var(--color-fg);padding-top:var(--cds-pad-sm)}
+.sx-table th.sx-th-A{box-shadow:inset 0 3px 0 var(--sx-A);background:color-mix(in srgb,var(--sx-A) 14%,transparent)}
+.sx-table th.sx-th-B{box-shadow:inset 0 3px 0 var(--sx-B);background:color-mix(in srgb,var(--sx-B) 14%,transparent)}
+.sx-table th.sx-th-C{box-shadow:inset 0 3px 0 var(--sx-C);background:color-mix(in srgb,var(--sx-C) 14%,transparent)}
+.sx-prose{display:flex;flex-direction:column;gap:var(--cds-gap-xs);max-width:56em;font-size:var(--cds-font-size-body)}
+.sx-para{margin:0}
+.sx-para .sx-sw{margin-right:.375rem;vertical-align:-.05em}
+.sx .sx-lead{font-weight:var(--cds-font-weight-medium)}
+.sx-prose .sx-h4{margin-top:var(--cds-gap-sm);font-size:var(--cds-font-size-body)}
+.sx-list{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:var(--cds-gap-xs);font-size:var(--cds-font-size-body);max-width:56em}
+</style>
+<script src="vendor/d3.min.js"></script>
+<script src="runtime.js"></script>
+</head>
+<body>
+<div id="dash-root">
+<div class="sx" id="sx">
+
+<header class="sx-head" id="sx-top">
+  <h1 class="sx-title" id="sx-title">費半恐慌度判讀</h1>
+  <p class="sx-lede" id="sx-takeaway"><b class="sx-v" data-draw="v" data-source="bear_status" data-field="signal_date" data-where="series=費半">—</b> 費半恐慌度升到 <b class="sx-v" data-draw="v" data-source="signals98" data-field="gauge" data-where="date=2026-11-05" data-fmt="n1">—</b>、距高點 <b class="sx-v" data-draw="v" data-source="bear_status" data-field="signal_drawdown" data-where="series=費半" data-fmt="pct">—</b>；五家模型平均：中間型 <b class="sx-v" data-draw="v" data-source="judge_avg" data-field="C" data-row="0" data-fmt="pctu">—</b>、2025 型 <b class="sx-v" data-draw="v" data-source="judge_avg" data-field="A" data-row="0" data-fmt="pctu">—</b>、2000 型 <b class="sx-v" data-draw="v" data-source="judge_avg" data-field="B" data-row="0" data-fmt="pctu">—</b>（<a class="sx-jump" href="#sx-scen" data-sx-go="sx-scen">A、B、C 是什麼</a>），都認為最可能是再跌一段、一年多才收復的中間型修正。</p>
+  <p class="sx-cap" id="sx-asof">最後一筆收盤：<span data-draw="v" data-source="gauge_latest" data-field="date" data-row="0">—</span>。快照日 2026-11-07，之後不再更新，文中日程與「現況」都以當時為準。只供研究參考，不是投資建議。</p>
+</header>
+
+<section class="sx-sec" id="sx-now" aria-labelledby="sx-now-h">
+  <h2 class="sx-h2" id="sx-now-h" data-sx-link>現況：費半、台股都已跌入熊市，美股大盤跌得少</h2>
+  <p class="sx-note" id="sx-now-note">跌幅是最新收盤相對前波最高收盤；跌超過 <span data-draw="k" data-k="BEAR">—</span>% 的以紅字標示。</p>
+  <div class="sx-tiles" id="sx-tiles">
+    <div class="sx-tile" id="sx-tile-sox">
+      <div class="sx-tile-k">費半</div>
+      <div class="sx-tile-v"><span data-draw="v" data-source="bear_status" data-field="drawdown" data-where="series=費半" data-fmt="pct" data-bad="BEAR">—</span></div>
+      <div class="sx-tile-s"><span data-draw="v" data-source="bear_status" data-field="peak_close" data-where="series=費半" data-fmt="px">—</span> → <span data-draw="v" data-source="bear_status" data-field="last_close" data-where="series=費半" data-fmt="px">—</span></div>
+      <div class="sx-tile-s">高點 <span data-draw="v" data-source="bear_status" data-field="peak_date" data-where="series=費半">—</span></div>
+      <div class="sx-tile-s"><span data-draw="v" data-source="bear_status" data-field="signal_date" data-where="series=費半">—</span> 收盤時 <span data-draw="v" data-source="bear_status" data-field="signal_drawdown" data-where="series=費半" data-fmt="pct">—</span></div>
+    </div>
+    <div class="sx-tile" id="sx-tile-twii">
+      <div class="sx-tile-k">台股加權</div>
+      <div class="sx-tile-v"><span data-draw="v" data-source="bear_status" data-field="drawdown" data-where="series=台股加權" data-fmt="pct" data-bad="BEAR">—</span></div>
+      <div class="sx-tile-s"><span data-draw="v" data-source="bear_status" data-field="peak_close" data-where="series=台股加權" data-fmt="px">—</span> → <span data-draw="v" data-source="bear_status" data-field="last_close" data-where="series=台股加權" data-fmt="px">—</span></div>
+      <div class="sx-tile-s">高點 <span data-draw="v" data-source="bear_status" data-field="peak_date" data-where="series=台股加權">—</span></div>
+    </div>
+    <div class="sx-tile" id="sx-tile-ixic">
+      <div class="sx-tile-k">那斯達克</div>
+      <div class="sx-tile-v"><span data-draw="v" data-source="bear_status" data-field="drawdown" data-where="series=那斯達克" data-fmt="pct" data-bad="BEAR">—</span></div>
+      <div class="sx-tile-s"><span data-draw="v" data-source="bear_status" data-field="peak_close" data-where="series=那斯達克" data-fmt="px">—</span> → <span data-draw="v" data-source="bear_status" data-field="last_close" data-where="series=那斯達克" data-fmt="px">—</span></div>
+      <div class="sx-tile-s">高點 <span data-draw="v" data-source="bear_status" data-field="peak_date" data-where="series=那斯達克">—</span></div>
+    </div>
+    <div class="sx-tile" id="sx-tile-gspc">
+      <div class="sx-tile-k">標普500</div>
+      <div class="sx-tile-v"><span data-draw="v" data-source="bear_status" data-field="drawdown" data-where="series=標普500" data-fmt="pct" data-bad="BEAR">—</span></div>
+      <div class="sx-tile-s"><span data-draw="v" data-source="bear_status" data-field="peak_close" data-where="series=標普500" data-fmt="px">—</span> → <span data-draw="v" data-source="bear_status" data-field="last_close" data-where="series=標普500" data-fmt="px">—</span></div>
+      <div class="sx-tile-s">高點 <span data-draw="v" data-source="bear_status" data-field="peak_date" data-where="series=標普500">—</span></div>
+    </div>
+    <div class="sx-tile" id="sx-tile-gauge">
+      <div class="sx-tile-k">恐慌度（最新）</div>
+      <div class="sx-tile-v"><span data-draw="v" data-source="gauge_latest" data-field="gauge" data-row="0" data-fmt="n1">—</span></div>
+      <div class="sx-tile-s"><span data-draw="v" data-source="gauge_latest" data-field="date" data-row="0">—</span></div>
+      <div class="sx-tile-s"><span data-draw="v" data-source="signals98" data-field="date" data-where="date=2026-11-05">—</span> 為 <span data-draw="v" data-source="signals98" data-field="gauge" data-where="date=2026-11-05" data-fmt="n1">—</span></div>
+    </div>
+  </div>
+  <div class="sx-card" id="sx-now-card">
+    <h3 class="sx-h3" id="sx-now-chart-h">費半收盤與恐慌度，<span data-draw="k" data-k="START">—</span> 起</h3>
+    <p class="sx-cap">上：費半收盤，標出期間低點、高點與最新低點。下：恐慌度，虛線是 <span data-draw="k" data-k="WARN">—</span> 與 <span data-draw="k" data-k="TH">—</span>，實心點是 ≥ <span data-draw="k" data-k="TH">—</span> 的日子。滑過看每天數值。</p>
+    <div class="sx-chart sx-h-now dash-skeleton" id="sx-now-chart" data-draw="c-now" data-source="gauge_daily" role="img" aria-label="費半收盤與恐慌度走勢"></div>
+  </div>
+</section>
+
+<section class="sx-sec" id="sx-hist" aria-labelledby="sx-hist-h">
+  <h2 class="sx-h2" id="sx-hist-h" data-sx-link>恐慌度 ≥ <span data-draw="k" data-k="TH">—</span> 很少見：只占 <b class="sx-v" data-draw="v" data-source="gauge_rare" data-field="share" data-row="0" data-fmt="pctu">—</b> 的交易日</h2>
+  <p class="sx-note" id="sx-hist-note"><span data-draw="v" data-source="gauge_rare" data-field="first" data-row="0">—</span> 以來共有 <b class="sx-v" data-draw="v" data-source="signal_count" data-field="all" data-row="0" data-fmt="int">—</b> 次訊號，多數擠在網路泡沫和金融海嘯兩段崩跌裡。</p>
+  <div class="sx-card" id="sx-hist-card">
+    <h3 class="sx-h3" id="sx-hist-chart-h">每日恐慌度與訊號日</h3>
+    <p class="sx-cap">訊號日是恐慌度四捨五入後 ≥ <span data-draw="k" data-k="TH">—</span> 的第一天，跌回 <span data-draw="k" data-k="RESET">—</span> 以下才重新計；滑過實心點看當天恐慌度與半年後報酬。</p>
+    <div class="sx-legend">
+      <span class="sx-key"><span class="sx-sw sx-ln sx-c-mut"></span>恐慌度</span>
+      <span class="sx-key"><span class="sx-sw sx-dt sx-c-acc"></span>訊號日</span>
+      <span class="sx-key"><span class="sx-sw sx-dash"></span><span data-draw="k" data-k="TH">—</span></span>
+    </div>
+    <div class="sx-chart sx-h-hist dash-skeleton" id="sx-hist-chart" data-draw="c-hist" data-source="gauge_daily signals98" role="img" aria-label="恐慌度歷史與訊號日"></div>
+  </div>
+</section>
+
+<section class="sx-sec" id="sx-after" aria-labelledby="sx-after-h">
+  <h2 class="sx-h2" id="sx-after-h" data-sx-link>到 <span data-draw="k" data-k="TH">—</span> 之後，費半<span data-draw="v" data-source="signal_summary" data-field="horizon" data-where="days=63">—</span>平均 <b class="sx-v" data-draw="v" data-source="signal_summary" data-field="mean" data-where="days=63" data-fmt="pct">—</b>，平常只有 <b class="sx-v" data-draw="v" data-source="signal_summary" data-field="base_mean" data-where="days=63" data-fmt="pct">—</b></h2>
+  <p class="sx-note" id="sx-after-note">但走完半年的 <b class="sx-v" data-draw="v" data-source="signal_count" data-field="done" data-row="0" data-fmt="int">—</b> 次訊號只來自 <b class="sx-v" data-draw="v" data-source="signal_count" data-field="waves" data-row="0" data-fmt="int">—</b> 段行情，樣本很小；第一次到 <span data-draw="k" data-k="TH">—</span> 之後，有的 V 型反彈，有的變成長空頭。</p>
+  <div class="sx-card" id="sx-sig-card">
+    <h3 class="sx-h3" id="sx-sig-h">每一次到 <span data-draw="k" data-k="TH">—</span> 之後</h3>
+    <p class="sx-cap">收盤到收盤的報酬；<span class="sx-mark" aria-hidden="true"></span> 標記的列是該段行情第一次到 <span data-draw="k" data-k="TH">—</span>；這次還沒有後續資料。</p>
+    <div class="sx-tbox">
+      <table class="sx-table sx-sticky sx-sig" id="sx-sig-table" data-source="signals98" data-row-key="date">
+        <thead><tr>
+          <th class="sx-l" data-field="date">日期</th>
+          <th class="sx-l" data-field="context">背景</th>
+          <th data-field="gauge">恐慌度</th>
+          <th data-field="dd_1y">離一年高點</th>
+          <th data-field="r5">5日</th>
+          <th data-field="r10">10日</th>
+          <th data-field="r20">20日</th>
+          <th data-field="r63">3個月</th>
+          <th data-field="r126">半年</th>
+          <th data-field="worst63">3個月內最低</th>
+        </tr></thead>
+        <tbody data-draw="t-signals"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="sx-card" id="sx-mean-card">
+    <h3 class="sx-h3" id="sx-mean-h">訊號後與平常比：平均報酬與勝率</h3>
+    <p class="sx-cap">平常＝所有交易日的同期報酬；右側數字上為訊號後、下為平常；左圖的淡色小點是個別訊號。</p>
+    <div class="sx-legend">
+      <span class="sx-key"><span class="sx-sw sx-dt sx-c-acc"></span>訊號後</span>
+      <span class="sx-key"><span class="sx-sw sx-dt sx-c-mut"></span>平常</span>
+      <span class="sx-key"><span class="sx-sw sx-dt sx-c-acc sx-faint"></span>個別訊號</span>
+    </div>
+    <div class="sx-subs">
+      <div class="sx-sub">
+        <h4 class="sx-h4" id="sx-mean-sub">平均報酬</h4>
+        <div class="sx-chart sx-h-dumb dash-skeleton" id="sx-mean-chart" data-draw="c-mean" data-source="signal_summary signals98" role="img" aria-label="訊號後與平常的平均報酬"></div>
+      </div>
+      <div class="sx-sub">
+        <h4 class="sx-h4" id="sx-win-sub">勝率（上漲的比例）</h4>
+        <div class="sx-chart sx-h-dumb dash-skeleton" id="sx-win-chart" data-draw="c-win" data-source="signal_summary" role="img" aria-label="訊號後與平常的勝率"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sx-card" id="sx-paths-card">
+    <h3 class="sx-h3" id="sx-paths-h">第一次到 <span data-draw="k" data-k="TH">—</span> 之後半年：<b class="sx-v" data-draw="v" data-source="wave_split" data-field="n" data-where="outcome=V 型反彈" data-fmt="int">—</b> 次 V 型反彈、<b class="sx-v" data-draw="v" data-source="wave_split" data-field="n" data-where="outcome=長空頭" data-fmt="int">—</b> 次長空頭</h3>
+    <p class="sx-cap">以訊號日收盤＝<span data-draw="k" data-k="BASE">—</span>；橫軸是訊號後第幾個交易日；這次只有剛開始的一小段。</p>
+    <div class="sx-legend">
+      <span class="sx-key"><span class="sx-sw sx-ln sx-c-A"></span>V 型反彈（像 2025 型）</span>
+      <span class="sx-key"><span class="sx-sw sx-ln sx-c-B"></span>長空頭（像 2000 型）</span>
+      <span class="sx-key"><span class="sx-sw sx-ln sx-c-fg"></span>這次</span>
+    </div>
+    <div class="sx-chart sx-h-paths dash-skeleton" id="sx-paths-chart" data-draw="c-paths" data-source="first98_paths" role="img" aria-label="各段行情第一次訊號之後半年的費半走勢"></div>
+  </div>
+</section>
+
+<section class="sx-sec" id="sx-tw" aria-labelledby="sx-tw-h">
+  <h2 class="sx-h2" id="sx-tw-h" data-sx-link>台股與台積電：訊號後前一個月偏弱，半年後才追上</h2>
+  <p class="sx-note" id="sx-tw-note">訊號後 <span data-draw="v" data-source="taiwan" data-field="horizon" data-where="series=台股加權&amp;days=20">—</span>，台股加權平均 <b class="sx-v" data-draw="v" data-source="taiwan" data-field="mean" data-where="series=台股加權&amp;days=20" data-fmt="pct">—</b>、勝率 <b class="sx-v" data-draw="v" data-source="taiwan" data-field="win_rate" data-where="series=台股加權&amp;days=20" data-fmt="pctu">—</b>；到<span data-draw="v" data-source="taiwan" data-field="horizon" data-where="series=台股加權&amp;days=126">—</span>，平均 <b class="sx-v" data-draw="v" data-source="taiwan" data-field="mean" data-where="series=台股加權&amp;days=126" data-fmt="pct">—</b>，高於平常的 <b class="sx-v" data-draw="v" data-source="taiwan" data-field="base_mean" data-where="series=台股加權&amp;days=126" data-fmt="pct">—</b>。</p>
+  <div class="sx-card" id="sx-tw-mean-card">
+    <h3 class="sx-h3" id="sx-tw-mean-h">平均報酬</h3>
+    <p class="sx-cap">台股與台積電從美國訊號日後第一個台灣交易日的收盤起算，台積電用還原收盤價；右側數字上為訊號後、下為平常。</p>
+    <div class="sx-legend">
+      <span class="sx-key"><span class="sx-sw sx-dt sx-c-acc"></span>訊號後平均</span>
+      <span class="sx-key"><span class="sx-sw sx-dt sx-c-mut"></span>平常平均</span>
+    </div>
+    <div class="sx-subs">
+      <div class="sx-sub"><h4 class="sx-h4" id="sx-tw-mean-sox-h">費半</h4><div class="sx-chart sx-h-tw dash-skeleton" id="sx-tw-mean-sox" data-draw="c-tw" data-series="費半" data-metric="mean" data-source="taiwan" role="img" aria-label="費半訊號後平均報酬"></div></div>
+      <div class="sx-sub"><h4 class="sx-h4" id="sx-tw-mean-twii-h">台股加權</h4><div class="sx-chart sx-h-tw dash-skeleton" id="sx-tw-mean-twii" data-draw="c-tw" data-series="台股加權" data-metric="mean" data-source="taiwan" role="img" aria-label="台股加權訊號後平均報酬"></div></div>
+      <div class="sx-sub"><h4 class="sx-h4" id="sx-tw-mean-tsmc-h">台積電</h4><div class="sx-chart sx-h-tw dash-skeleton" id="sx-tw-mean-tsmc" data-draw="c-tw" data-series="台積電" data-metric="mean" data-source="taiwan" role="img" aria-label="台積電訊號後平均報酬"></div></div>
+    </div>
+  </div>
+  <div class="sx-card" id="sx-tw-win-card">
+    <h3 class="sx-h3" id="sx-tw-win-h">勝率（上漲的比例）</h3>
+    <p class="sx-cap">虛線是 <span data-draw="k" data-k="HALF">—</span>%；右側數字上為訊號後、下為平常。</p>
+    <div class="sx-subs">
+      <div class="sx-sub"><h4 class="sx-h4" id="sx-tw-win-sox-h">費半</h4><div class="sx-chart sx-h-tw dash-skeleton" id="sx-tw-win-sox" data-draw="c-tw" data-series="費半" data-metric="win" data-source="taiwan" role="img" aria-label="費半訊號後勝率"></div></div>
+      <div class="sx-sub"><h4 class="sx-h4" id="sx-tw-win-twii-h">台股加權</h4><div class="sx-chart sx-h-tw dash-skeleton" id="sx-tw-win-twii" data-draw="c-tw" data-series="台股加權" data-metric="win" data-source="taiwan" role="img" aria-label="台股加權訊號後勝率"></div></div>
+      <div class="sx-sub"><h4 class="sx-h4" id="sx-tw-win-tsmc-h">台積電</h4><div class="sx-chart sx-h-tw dash-skeleton" id="sx-tw-win-tsmc" data-draw="c-tw" data-series="台積電" data-metric="win" data-source="taiwan" role="img" aria-label="台積電訊號後勝率"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sx-sec" id="sx-analog" aria-labelledby="sx-analog-h">
+  <h2 class="sx-h2" id="sx-analog-h" data-sx-link>相似時間點：最像的是 <b class="sx-v" data-draw="v" data-source="analog_rank" data-field="date" data-where="rank=1">—</b>，但相近例子的結局差很多</h2>
+  <p class="sx-note" id="sx-analog-note">距離由跌幅、高點前漲幅、標普跌幅等特徵標準化後算出，越小越像；每段行情只取最像這次的一天。</p>
+  <div class="sx-card" id="sx-analog-card">
+    <h3 class="sx-h3" id="sx-analog-table-h">各段行情中最像這次的一天</h3>
+    <p class="sx-cap">之後再跌＝到收復前高之前最低收盤的跌幅；收復前高＝收盤回到前高的日期；最後一列是這次。注意：2000 與 2004 兩列的最低收盤都是 2008-11-20（金融海嘯），不是當時那段下跌。2000 到網路泡沫低點（2002-10-09）是 −71.8%；2004 到 2008-07-28 為止最多只跌 −7.4%。</p>
+    <div class="sx-tbox">
+      <table class="sx-table sx-sticky" id="sx-analog-table" data-source="analogs" data-row-key="date">
+        <thead><tr>
+          <th class="sx-l" data-field="date">日期</th>
+          <th class="sx-l" data-field="context">背景</th>
+          <th data-field="distance">距離</th>
+          <th data-field="dd252">距一年高點</th>
+          <th data-field="runup">高點前漲幅</th>
+          <th data-field="spx_dd">標普跌幅</th>
+          <th data-field="r126">半年後</th>
+          <th data-field="r252">一年後</th>
+          <th data-field="further_drop">之後再跌</th>
+          <th data-field="oneyear_low">一年內最低</th>
+          <th data-field="regain_date">收復前高</th>
+          <th data-field="regain_td">花了幾個交易日</th>
+          <th class="sx-l" data-field="era">年代</th>
+        </tr></thead>
+        <tbody data-draw="t-analogs"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="sx-card" id="sx-scatter-card">
+    <h3 class="sx-h3" id="sx-scatter-h">標普跌得少的時候，半導體之後跌得多嗎？</h3>
+    <p class="sx-cap">橫軸：當時標普距一年高點；縱軸：之後再跌到低點；虛線是這次的標普跌幅 <span data-draw="v" data-source="analogs" data-field="spx_dd" data-where="date=2026-11-05" data-fmt="pct">—</span>。</p>
+    <div class="sx-legend">
+      <span class="sx-key"><span class="sx-sw sx-dt sx-c-acc"></span>2005 年以前</span>
+      <span class="sx-key"><span class="sx-sw sx-dt sx-c-mut"></span>2011 年以後</span>
+      <span class="sx-key"><span class="sx-sw sx-dash"></span>這次的標普跌幅</span>
+    </div>
+    <div class="sx-chart sx-h-scatter dash-skeleton" id="sx-scatter-chart" data-draw="c-scatter" data-source="analogs" role="img" aria-label="標普跌幅與之後再跌的散布圖"></div>
+    <p class="sx-note" id="sx-scatter-note">標普跌得少的時候（右側），1996、2000 之後再跌得深，但 2018 是例外；2004 的 −52.1% 來自四年後的金融海嘯，不算同一段下跌，所以這個關係很弱。這些例子也幾乎都在 2005 年以前，可能只是年代差異；樣本只有 <span data-draw="v" data-source="analog_n" data-field="n" data-row="0" data-fmt="int">—</span> 段。</p>
+  </div>
+</section>
+
+<section class="sx-sec" id="sx-judge" aria-labelledby="sx-judge-h">
+  <h2 class="sx-h2" id="sx-judge-h" data-sx-link>五家模型共識：都偏中間型，平均 <b class="sx-v" data-draw="v" data-source="judge_avg" data-field="C" data-row="0" data-fmt="pctu">—</b></h2>
+  <p class="sx-note" id="sx-judge-note">先看三種情境差在哪裡，再看五家各給的機率；五家讀的是同一份證據包，答案並不獨立。</p>
+  <div class="sx-card" id="sx-scen" data-sx-link>
+    <h3 class="sx-h3" id="sx-scen-h">A、B、C 三種情境是什麼</h3>
+    <p class="sx-cap">由溫和到嚴重排列；「再跌」與「回到前高」是相似時間點表中各例子實際的走勢。</p>
+    <div class="sx-tbox">
+      <table class="sx-table sx-wrap sx-sticky sx-scen" id="sx-scen-table" data-source="scenarios" data-row-key="item">
+        <thead><tr>
+          <th class="sx-l" data-field="item">項目</th>
+          <th class="sx-l sx-th-A" data-field="A">A：2025 型（短暫衝擊）</th>
+          <th class="sx-l sx-th-C" data-field="C">C：中間型（循環修正）</th>
+          <th class="sx-l sx-th-B" data-field="B">B：2000 型（資本支出反轉）</th>
+        </tr></thead>
+        <tbody data-draw="t-scen"></tbody>
+      </table>
+    </div>
+    <div class="sx-prose" id="sx-scen-text">
+      <p class="sx-para"><span class="sx-sw sx-c-A" aria-hidden="true"></span><b class="sx-lead">A 型：</b>外來的衝擊加上部位被迫賣出，公司訂單和獲利沒壞；通常有一個開關能把衝擊關掉（關稅暫緩、Fed 轉向、紓困）。</p>
+      <p class="sx-para"><span class="sx-sw sx-c-C" aria-hidden="true"></span><b class="sx-lead">C 型：</b>需求沒有崩，但進入消化期，獲利下修一段但不會崩；介於 A 和 B 之間，所以叫中間型。</p>
+      <p class="sx-para"><span class="sx-sw sx-c-B" aria-hidden="true"></span><b class="sx-lead">B 型：</b>客戶前幾年過度投資，訂單真的被砍，獲利預估連續好幾季大幅下修，起跌時估值在泡沫高點。</p>
+      <h4 class="sx-h4" id="sx-why-c">為什麼五家都判 C</h4>
+      <p class="sx-para">不是 B——財報和獲利預估還在往上，沒有大規模砍單；也不像 A——缺少能把衝擊關掉的開關：Fed 還在升息，地方限建、電力、AI 擴建的資金壓力都不是一紙公告能撤回的，記憶體漲價也像到頂了。</p>
+    </div>
+  </div>
+  <div class="sx-cards">
+    <div class="sx-card" id="sx-judge-card">
+      <h3 class="sx-h3" id="sx-judge-chart-h">三種情境的機率</h3>
+      <p class="sx-cap">每條是一家模型的判斷；最下面是五家平均。</p>
+      <div class="sx-legend">
+        <span class="sx-key" data-sc="A"><span class="sx-sw sx-c-A"></span>A：2025 型（短暫衝擊）</span>
+        <span class="sx-key" data-sc="C"><span class="sx-sw sx-c-C"></span>C：中間型（循環修正）</span>
+        <span class="sx-key" data-sc="B"><span class="sx-sw sx-c-B"></span>B：2000 型（資本支出反轉）</span>
+      </div>
+      <div class="sx-chart sx-h-judges dash-skeleton" id="sx-judge-chart" data-draw="c-judges" data-source="judges judge_avg" role="img" aria-label="五家模型的情境機率"></div>
+    </div>
+    <div class="sx-card" id="sx-dims-card">
+      <h3 class="sx-h3" id="sx-dims-h">各面向的判定</h3>
+      <p class="sx-cap">每格是該模型在這個面向判 A、B 或 C。</p>
+      <div class="sx-legend">
+        <span class="sx-key"><span class="sx-sw sx-c-A"></span>A：2025 型（短暫衝擊）</span>
+        <span class="sx-key"><span class="sx-sw sx-c-C"></span>C：中間型（循環修正）</span>
+        <span class="sx-key"><span class="sx-sw sx-c-B"></span>B：2000 型（資本支出反轉）</span>
+      </div>
+      <div class="sx-tbox">
+        <table class="sx-table sx-wrap sx-dims" id="sx-dims-table" data-source="dimensions" data-row-key="dimension">
+          <thead><tr>
+            <th class="sx-l" data-field="dimension">面向</th>
+            <th data-field="Claude Opus 5.5">Claude Opus 5.5</th>
+            <th data-field="GPT-6 Astra">GPT-6 Astra</th>
+            <th data-field="Gemini 4 Argon">Gemini 4 Argon</th>
+            <th data-field="Grok 4.7">Grok 4.7</th>
+            <th data-field="Kimi K3.1 Pro">Kimi K3.1 Pro</th>
+          </tr></thead>
+          <tbody data-draw="t-dims"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="sx-card" id="sx-down" data-sx-link>
+    <h3 class="sx-h3" id="sx-down-h">C 型也代表還要再跌嗎？</h3>
+    <p class="sx-cap">五家評審對後市的看法摘要。</p>
+    <div class="sx-tbox">
+      <table class="sx-table sx-wrap sx-sticky sx-out" id="sx-down-table" data-source="outlook" data-row-key="model">
+        <thead><tr>
+          <th class="sx-l" data-field="model">模型</th>
+          <th class="sx-l" data-field="near_term">未來 1～3 個月</th>
+          <th class="sx-l" data-field="mid_term">未來 6～12 個月</th>
+          <th class="sx-l" data-field="downside_view">對再跌的說法</th>
+        </tr></thead>
+        <tbody data-draw="t-outlook"></tbody>
+      </table>
+    </div>
+    <ul class="sx-list" id="sx-down-notes">
+      <li>五家都認為短期有再探底的風險，沒有一家看 V 轉；明說「可能再跌約兩成」的只有 <b class="sx-v" data-draw="v" data-source="outlook_explicit" data-field="n" data-row="0" data-fmt="int">—</b> 家。</li>
+      <li>「再探底」和「再跌一段」不同：回測 <span data-draw="v" data-source="bear_status" data-field="signal_date" data-where="series=費半">—</span> 的低點只需再跌 <b class="sx-v" data-draw="v" data-source="down_math" data-field="retest" data-row="0" data-fmt="pctu">—</b>；C 型歷史上從相似時點再跌 <b class="sx-v" data-draw="v" data-source="down_math" data-field="drop_min" data-row="0" data-fmt="pctu">—</b>～<b class="sx-v" data-draw="v" data-source="down_math" data-field="drop_max" data-row="0" data-fmt="pctu">—</b>，以 <span data-draw="v" data-source="bear_status" data-field="signal_date" data-where="series=費半">—</span> 收盤 <span data-draw="v" data-source="bear_status" data-field="signal_close" data-where="series=費半" data-fmt="px">—</span> 換算約 <b class="sx-v" data-draw="v" data-source="down_math" data-field="pt_low" data-row="0" data-fmt="int">—</b>～<b class="sx-v" data-draw="v" data-source="down_math" data-field="pt_high" data-row="0" data-fmt="int">—</b> 點。這只是拿兩個過去的例子做算術，不是預測。</li>
+      <li>評審題目對 C 型的定義原文是「之後再跌約 <span data-draw="k" data-k="C_DROP">—</span>%，<span data-draw="k" data-k="C_LO">—</span>–<span data-draw="k" data-k="C_HI" data-fmt="n1">—</span> 年收復前高」，所以選 C 有一部分是接受這個定義，不全是各自獨立的預測。</li>
+      <li>「還會再往下」的情境（B＋C）五家平均合計 <b class="sx-v" data-draw="v" data-source="judge_down" data-field="bc" data-row="0" data-fmt="pctu">—</b>。</li>
+    </ul>
+  </div>
+  <div class="sx-card" id="sx-facts-card">
+    <h3 class="sx-h3" id="sx-facts-h">關鍵事實</h3>
+    <p class="sx-cap">取自證據包；查證＝三家蒐證模型中幾家查到一致的說法，［ ］內是個別數字另外的查證情形。</p>
+    <table class="sx-table sx-wrap sx-stack" id="sx-facts-table" data-source="key_facts" data-row-key="order">
+      <thead><tr>
+        <th class="sx-l" data-field="category">面向</th>
+        <th class="sx-l" data-field="fact">事實</th>
+        <th class="sx-l" data-field="tilt">偏向</th>
+        <th class="sx-l" data-field="confirmation">查證</th>
+      </tr></thead>
+      <tbody data-draw="t-facts"></tbody>
+    </table>
+  </div>
+  <div class="sx-card" id="sx-watch-card">
+    <h3 class="sx-h3" id="sx-watch-h">接下來要看的事</h3>
+    <p class="sx-cap">出現左欄的結果偏向 2025 型，右欄偏向 2000 型。</p>
+    <table class="sx-table sx-wrap sx-stack" id="sx-watch-table" data-source="watch" data-row-key="order">
+      <thead><tr>
+        <th class="sx-l" data-field="when">時間</th>
+        <th class="sx-l" data-field="event">事件</th>
+        <th class="sx-l" data-field="toward_2025"><span class="sx-key"><span class="sx-sw sx-c-A"></span>偏 2025 型</span></th>
+        <th class="sx-l" data-field="toward_2000"><span class="sx-key"><span class="sx-sw sx-c-B"></span>偏 2000 型</span></th>
+      </tr></thead>
+      <tbody data-draw="t-watch"></tbody>
+    </table>
+  </div>
+</section>
+
+<details class="sx-method" id="sx-method">
+  <summary id="sx-method-h">方法與限制</summary>
+  <div class="sx-method-body">
+    <dl class="sx-dl">
+      <dt>恐慌度</dt>
+      <dd>四項指標各自算出在近 1260 個交易日（約 5 年）裡的百分位，再取平均：離一年高點的跌幅、20 日波動率、5 日跌幅、20 日跌幅。跌得越深、越急，分數越高。這是照公開讀數反推的重建公式，和原發布者的讀數平均只差 0.26 分；資料從 <span data-draw="v" data-source="gauge_rare" data-field="first" data-row="0">—</span> 開始。</dd>
+      <dt>訊號</dt>
+      <dd>恐慌度（用未取小數的原值）四捨五入到整數後 ≥ <span data-draw="k" data-k="TH">—</span> 的第一天；之後要先跌回 <span data-draw="k" data-k="RESET">—</span> 以下，才算新的一次。前 126 個交易日內沒有其他訊號的，算該段行情「第一次到 <span data-draw="k" data-k="TH">—</span>」。</dd>
+      <dt>報酬</dt>
+      <dd>收盤到收盤，按交易日數計：5、10、20 日，3 個月是 63 日，半年是 126 日。「平常」是 1999-05-27 起每個交易日的同期報酬。台股加權與台積電從美國訊號日後第一個台灣交易日的收盤起算，台積電用還原收盤價。</dd>
+      <dt>資料</dt>
+      <dd>收盤價取自 Yahoo Finance。Yahoo 的費半資料偶有收盤停滯（例如 2000-10-11 與前一天相同）；改用 Nasdaq 資料重算時，該次訊號日變成 10/11，結論不變。</dd>
+      <dt>相似時點</dt>
+      <dd>把跌幅、高點前漲幅、距高點天數、標普與那斯達克跌幅、二次探底等特徵標準化後算距離，每段行情只取最接近這次的一天；「之後再跌」量到收復前高之前的最低收盤，可能跨到後來的另一場危機。</dd>
+      <dt>五家模型</dt>
+      <dd>Claude、GPT、Gemini、Grok、Kimi 各自讀同一份證據包後判斷；證據包由三家模型分頭蒐證、再合併。</dd>
+    </dl>
+    <h3 class="sx-h4" id="sx-limits-h">限制</h3>
+    <ul class="sx-ul">
+      <li>樣本很小：走完半年的 <span data-draw="v" data-source="signal_count" data-field="done" data-row="0" data-fmt="int">—</span> 次訊號只來自 <span data-draw="v" data-source="signal_count" data-field="waves" data-row="0" data-fmt="int">—</span> 段行情，加上這次也才 <span data-draw="v" data-source="signal_count" data-field="waves_all" data-row="0" data-fmt="int">—</span> 段，平均數很容易被一兩次左右。</li>
+      <li>五家模型讀的是同一份證據包，答案並不獨立；三選一時，模型也容易偏向中間選項。</li>
+      <li>過去的報酬不代表未來；恐慌度是重建值，不是原發布者的數字。</li>
+      <li>資料截至 2026-11-07，最後一筆收盤是 <span data-draw="v" data-source="gauge_latest" data-field="date" data-row="0">—</span>。只供研究參考，不是投資建議。</li>
+    </ul>
+  </div>
+</details>
+
+</div>
+
+<script>
+// Core: constants, zh-TW formats, shared helpers, calcs, value drawings, colors and links.
+const SX = (window.SX = window.SX || {});
+// Fixed references (not data): signal line, warning line, re-arm line, bear-market drop, S&P split, rebase level, half.
+SX.K = { TH: 98, WARN: 90, RESET: 75, BEAR: 20, SPLIT: 10, BASE: 100, HALF: 50, START: '2025-01-01', C_DROP: 20, C_LO: 1, C_HI: 1.5 };
+
+const zhMonths = Array.from({ length: 12 }, (_, i) => `${i + 1}月`);
+const zhDays = Array.from('日一二三四五六');
+d3.formatDefaultLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['NT$', ''], minus: '−', nan: '—' });
+d3.timeFormatDefaultLocale({
+  dateTime: '%Y/%-m/%-d %H:%M:%S', date: '%Y/%-m/%-d', time: '%H:%M:%S', periods: ['上午', '下午'],
+  days: zhDays.map((d) => `星期${d}`), shortDays: zhDays, months: zhMonths, shortMonths: zhMonths,
+});
+
+const ok = (v) => Number.isFinite(v);
+SX.f = {
+  pct: (v) => (ok(v) ? `${d3.format('+.1f')(v)}%` : '—'),
+  pctu: (v) => (ok(v) ? `${d3.format('.1f')(v)}%` : '—'),
+  pctk: (v) => (ok(v) ? `${d3.format('.1~f')(v)}%` : '—'),
+  n1: (v) => (ok(v) ? d3.format('.1f')(v) : '—'),
+  n2: (v) => (ok(v) ? d3.format('.2f')(v) : '—'),
+  px: (v) => (ok(v) ? d3.format(',.2f')(v) : '—'),
+  int: (v) => (ok(v) ? d3.format(',d')(v) : '—'),
+};
+SX.num = (x) => (x === '' || x == null ? NaN : Number(x));
+SX.fmt = (kind, raw) => {
+  if (!kind || kind === 'raw' || !SX.f[kind]) return String(raw);
+  return SX.f[kind](SX.num(raw));
+};
+SX.state = (ids) => {
+  let wait = false;
+  for (const id of ids) {
+    const s = dash.data(id).status;
+    if (s === 'error' || s === 'declined' || s === 'missing' || s === 'connect') return 'error';
+    if (s !== 'ok') wait = true;
+  }
+  return wait ? 'loading' : 'ok';
+};
+SX.rows = (id) => {
+  const d = dash.data(id);
+  return d.status === 'ok' && Array.isArray(d.data) ? d.data : [];
+};
+SX.failed = (el) => {
+  const box = document.createElement('div');
+  box.className = 'sx-failed';
+  box.textContent = '無法載入';
+  el.append(box);
+};
+SX.prep = (el, ids) => {
+  const st = SX.state(ids);
+  el.replaceChildren();
+  el.classList.toggle('dash-skeleton', st === 'loading');
+  if (st === 'error') SX.failed(el);
+  return st === 'ok';
+};
+SX.pick = (rows, where, at) => {
+  if (at != null && at !== '') return rows[Number(at)];
+  if (!where) return rows[0];
+  const conds = where.split('&').map((part) => {
+    const i = part.indexOf('=');
+    return [decodeURIComponent(part.slice(0, i)), decodeURIComponent(part.slice(i + 1))];
+  });
+  return rows.find((r) => conds.every(([k, v]) => r[k] != null && String(r[k]) === v));
+};
+
+dash.calc('judge_avg', {
+  inputs: ['judges'],
+  title: '五家模型平均機率',
+  description: '五家模型給 A、B、C 三種情境的機率取平均，四捨五入到一位小數。',
+  fn: (judges) => {
+    const mean = (k) => Math.round((judges.reduce((s, r) => s + Number(r[k]), 0) / judges.length) * 10) / 10;
+    return [{ model: '五家平均', A: mean('A'), B: mean('B'), C: mean('C') }];
+  },
+});
+dash.calc('gauge_latest', {
+  inputs: ['gauge_daily'],
+  title: '最新一天的恐慌度',
+  description: '恐慌度日資料中日期最新的一列。',
+  fn: (gauge_daily) => {
+    const last = gauge_daily.reduce((a, r) => (a == null || r.date > a.date ? r : a), null);
+    return last ? [{ date: last.date, close: Number(last.close), gauge: Number(last.gauge) }] : [];
+  },
+});
+dash.calc('gauge_rare', {
+  inputs: ['gauge_daily'],
+  title: '恐慌度 ≥ 98 的日子占比',
+  description: '四捨五入到整數後 ≥ 98（原值 ≥ 97.5，和卡片顯示一致）的交易日數、全部交易日數、占比（%）與資料第一天。',
+  fn: (gauge_daily) => {
+    const days = gauge_daily.filter((r) => Number(r.gauge) >= 97.5).length;
+    const first = gauge_daily.reduce((a, r) => (a == null || r.date < a ? r.date : a), null);
+    return [{ days, total: gauge_daily.length, share: Math.round((days / gauge_daily.length) * 1000) / 10, first }];
+  },
+});
+dash.calc('signal_count', {
+  inputs: ['signals98'],
+  title: '訊號次數與行情段數',
+  description: '全部訊號數、走完半年的訊號數，以及其中屬於各段行情第一次到 98 的次數（行情段數，含這次與不含這次）。',
+  fn: (signals98) => {
+    const done = signals98.filter((r) => r.r126 !== '' && r.r126 != null);
+    const first = (rows) => rows.filter((r) => Number(r.first_in_wave) === 1).length;
+    return [{ all: signals98.length, done: done.length, waves: first(done), waves_all: first(signals98) }];
+  },
+});
+dash.calc('wave_split', {
+  inputs: ['first98_paths'],
+  title: '第一次到 98 的結局',
+  description: '每種結局（V 型反彈、長空頭、這次）各有幾段行情。',
+  fn: (first98_paths) => {
+    const byEvent = new Map(first98_paths.map((r) => [r.event, r.outcome]));
+    const counts = new Map();
+    byEvent.forEach((o) => counts.set(o, (counts.get(o) || 0) + 1));
+    return [...counts].map(([outcome, n]) => ({ outcome, n }));
+  },
+});
+dash.calc('analog_rank', {
+  inputs: ['analogs'],
+  title: '相似度排名',
+  description: '歷史類比日期依距離由小到大排序（不含這次）。',
+  fn: (analogs) => analogs
+    .filter((r) => Number(r.distance) > 0)
+    .sort((a, b) => Number(a.distance) - Number(b.distance))
+    .map((r, i) => ({ rank: i + 1, date: r.date, context: r.context, distance: Number(r.distance) })),
+});
+dash.calc('analog_n', {
+  inputs: ['analogs'],
+  title: '歷史類比段數',
+  description: '類比表中不含這次的行情段數。',
+  fn: (analogs) => [{ n: analogs.filter((r) => Number(r.distance) > 0).length }],
+});
+dash.calc('outlook_explicit', {
+  inputs: ['outlook'],
+  title: '明說可能再跌約兩成的家數',
+  description: '五家對後市的看法中，「對再跌的說法」是「明說可能再跌約兩成」的家數。',
+  fn: (outlook) => [{ n: outlook.filter((r) => r.downside_view === '明說可能再跌約兩成').length }],
+});
+dash.calc('down_math', {
+  inputs: ['bear_status', 'analogs'],
+  title: '再探底與再跌一段的換算',
+  description: '費半從最新收盤回到 11/5 低點要再跌幾 %；C 型兩個例子（1996-01-11、2022-09-14）從相似時點再跌的幅度，以 11/5 收盤換算成點數（取到十位）。',
+  fn: (bear_status, analogs) => {
+    const sox = bear_status.find((r) => r.series === '費半');
+    const drops = analogs.filter((r) => r.date === '1996-01-11' || r.date === '2022-09-14').map((r) => -Number(r.further_drop));
+    if (!sox || !drops.length) return [];
+    const low = Number(sox.signal_close), last = Number(sox.last_close);
+    const tens = (v) => Math.round(v / 10) * 10;
+    const dMin = Math.min(...drops), dMax = Math.max(...drops);
+    return [{
+      retest: Math.round((1 - low / last) * 1000) / 10,
+      drop_min: dMin,
+      drop_max: dMax,
+      pt_low: tens(low * (1 - dMax / 100)),
+      pt_high: tens(low * (1 - dMin / 100)),
+    }];
+  },
+});
+dash.calc('judge_down', {
+  inputs: ['judges'],
+  title: '還會再往下的情境合計',
+  description: '五家模型 B（2000 型）與 C（中間型）的機率相加後取平均，四捨五入到一位小數。',
+  fn: (judges) => [{ bc: Math.round((judges.reduce((s, r) => s + Number(r.B) + Number(r.C), 0) / judges.length) * 10) / 10 }],
+});
+
+// One value from one row: the element's own marks say which.
+dash.draw('v', (el) => {
+  const d = dash.data(el.dataset.source);
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  const row = d.status === 'ok' && Array.isArray(d.data) ? SX.pick(d.data, el.dataset.where, el.dataset.row) : null;
+  const raw = row ? row[el.dataset.field] : null;
+  const has = raw != null && raw !== '';
+  el.textContent = has ? SX.fmt(el.dataset.fmt, raw) : '—';
+  const lim = el.dataset.bad ? SX.K[el.dataset.bad] : null;
+  el.classList.toggle('sx-bad', has && lim != null && SX.num(raw) <= -lim);
+});
+// A fixed reference, drawn from its one constant.
+dash.draw('k', (el) => {
+  const v = SX.K[el.dataset.k];
+  el.textContent = v == null ? '—' : SX.fmt(el.dataset.fmt || (typeof v === 'number' ? 'int' : 'raw'), v);
+});
+
+const sxPaint = () => {
+  const cs = Array.isArray(dash.colors) ? dash.colors : [];
+  document.querySelectorAll('.sx').forEach((root) => {
+    cs.slice(0, 8).forEach((c, i) => {
+      const v = typeof c === 'string' ? c : c && c.light && c.dark ? `light-dark(${c.light}, ${c.dark})` : '';
+      if (v) root.style.setProperty(`--sx-c${i}`, v);
+    });
+  });
+};
+sxPaint();
+let sxJumped = false;
+dash.onData(() => {
+  sxPaint();
+  if (sxJumped) return;
+  sxJumped = true;
+  let id = '';
+  try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { id = ''; }
+  const target = id ? document.getElementById(id) : null;
+  if (target && target.closest('.sx')) requestAnimationFrame(() => requestAnimationFrame(() => target.scrollIntoView()));
+});
+if (typeof dash.setLink === 'function' && 'IntersectionObserver' in window) {
+  const watchLinks = () => {
+    try {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting || !e.target.id) return;
+          try { dash.setLink(e.target.id); } catch (err) { /* links are optional */ }
+        });
+      }, { root: document, rootMargin: '0px 0px -70% 0px' });
+      document.querySelectorAll('.sx [data-sx-link]').forEach((el) => io.observe(el));
+    } catch (e) { /* links are optional */ }
+  };
+  document.addEventListener('scroll', watchLinks, { capture: true, once: true, passive: true });
+}
+// In-page jumps (e.g. the takeaway's「A、B、C 是什麼」): bring the place into view and set the link.
+document.querySelectorAll('.sx [data-sx-go]').forEach((a) => {
+  a.addEventListener('click', (ev) => {
+    const target = document.getElementById(a.dataset.sxGo || '');
+    if (!target) return;
+    ev.preventDefault();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (typeof dash.setLink === 'function') {
+      try { dash.setLink(target.id); } catch (e) { /* links are optional */ }
+    }
+  });
+});
+</script>
+
+<script>
+// Charts: every chart is a drawing; tooltips live inside their chart.
+const S = window.SX;
+const fx = S.f;
+S.W = (el) => {
+  const w = Math.floor(el.clientWidth || 0);
+  return w > 0 ? Math.max(260, w) : 600;
+};
+S.svg = (el, w, h) => d3.select(el).append('svg')
+  .attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`).attr('aria-hidden', 'true').attr('focusable', 'false');
+S.measure = (svg, texts, cls) => {
+  const g = svg.append('g');
+  let m = 0;
+  texts.forEach((t) => {
+    const node = g.append('text').attr('class', cls || null).text(t).node();
+    const w = node && node.getComputedTextLength ? node.getComputedTextLength() : 0;
+    m = Math.max(m, w || String(t).length * 7);
+  });
+  g.remove();
+  return Math.ceil(m);
+};
+S.k = (el, W) => (el.clientWidth || W) / W;
+S.tip = (el) => {
+  const t = document.createElement('div');
+  t.className = 'sx-tip';
+  t.style.display = 'none';
+  el.append(t);
+  return t;
+};
+S.tipShow = (tip, el, x, y, head, lines) => {
+  const kids = [];
+  const h = document.createElement('div');
+  h.className = 'sx-tip-h';
+  h.textContent = head;
+  kids.push(h);
+  lines.forEach((l) => {
+    const r = document.createElement('div');
+    r.className = 'sx-tip-r';
+    if (l.color) {
+      const key = document.createElement('i');
+      key.className = 'sx-tip-k';
+      key.style.background = l.color;
+      r.append(key);
+    }
+    const b = document.createElement('b');
+    b.textContent = l.value;
+    r.append(b);
+    if (l.label) {
+      const s = document.createElement('span');
+      s.textContent = l.label;
+      r.append(s);
+    }
+    kids.push(r);
+  });
+  tip.replaceChildren(...kids);
+  tip.style.display = 'block';
+  const W = el.clientWidth, H = el.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = x + 14;
+  if (left + tw > W) left = x - tw - 14;
+  left = Math.max(0, Math.min(W - tw, left));
+  let top = y - th - 10;
+  if (top < 0) top = Math.max(0, Math.min(y + 14, H - th));
+  tip.style.left = `${left}px`;
+  tip.style.top = `${top}px`;
+};
+S.tipHide = (tip) => { tip.style.display = 'none'; };
+S.hit = (svg, x, y, w, h, move, leave) => svg.append('rect').attr('class', 'sx-hit')
+  .attr('x', x).attr('y', y).attr('width', Math.max(0, w)).attr('height', Math.max(0, h))
+  .on('pointermove', move).on('pointerdown', move).on('pointerleave', leave);
+S.tickPct = (t) => (t === 0 ? '0%' : `${d3.format('+d')(t)}%`);
+S.tickPctU = (t) => `${d3.format('d')(t)}%`;
+
+// Rows of dot pairs: accent = after a signal, muted = normal; two numbers on the right.
+S.dumb = (el, rows, o) => {
+  const W = S.W(el), rowH = o.rowH || 32, TOP = 4, XA = 22;
+  const H = TOP + rows.length * rowH + XA;
+  el.style.minHeight = `${H}px`;
+  const svg = S.svg(el, W, H);
+  const band = svg.append('rect').attr('class', 'sx-band').attr('x', 0).attr('width', W).attr('height', rowH).style('display', 'none');
+  const left = S.measure(svg, rows.map((r) => r.label)) + 12;
+  const right = S.measure(svg, o.measureTexts || rows.flatMap((r) => [o.val(r.v), o.val(r.b)]), 'sx-tv') + 14;
+  const x = d3.scaleLinear(o.domain, [left, W - right]).nice();
+  const plotW = W - left - right;
+  const yb = TOP + rows.length * rowH;
+  x.ticks(Math.max(2, Math.min(6, Math.floor(plotW / 56)))).forEach((t) => {
+    svg.append('line').attr('class', 'sx-gl').attr('x1', x(t)).attr('x2', x(t)).attr('y1', TOP).attr('y2', yb);
+    svg.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(o.tick(t));
+  });
+  if (o.ref != null) svg.append('line').attr('class', 'sx-ref').attr('x1', x(o.ref)).attr('x2', x(o.ref)).attr('y1', TOP).attr('y2', yb);
+  rows.forEach((r, i) => {
+    const yc = TOP + i * rowH + rowH / 2;
+    svg.append('text').attr('x', left - 10).attr('y', yc).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.label);
+    (r.pts || []).forEach((p, j) => svg.append('circle').attr('class', 'sx-pt')
+      .attr('cx', x(p)).attr('cy', yc + ((j % 3) - 1) * 4).attr('r', 2.5).style('fill', 'var(--sx-acc)'));
+    if (Number.isFinite(r.v) && Number.isFinite(r.b)) {
+      svg.append('line').attr('class', 'sx-dumb').attr('x1', x(r.b)).attr('x2', x(r.v)).attr('y1', yc).attr('y2', yc);
+    }
+    if (Number.isFinite(r.b)) svg.append('circle').attr('class', 'sx-ring').attr('cx', x(r.b)).attr('cy', yc).attr('r', 5).style('fill', 'var(--cds-chart-muted)');
+    if (Number.isFinite(r.v)) svg.append('circle').attr('class', 'sx-ring').attr('cx', x(r.v)).attr('cy', yc).attr('r', 6).style('fill', 'var(--sx-acc)');
+    svg.append('text').attr('class', 'sx-tv').attr('x', W - 2).attr('y', yc - 2).attr('text-anchor', 'end').text(o.val(r.v));
+    svg.append('text').attr('x', W - 2).attr('y', yc + 11).attr('text-anchor', 'end').text(o.val(r.b));
+  });
+  const tip = S.tip(el);
+  const move = (ev) => {
+    const [, py] = d3.pointer(ev, svg.node());
+    const i = Math.max(0, Math.min(rows.length - 1, Math.floor((py - TOP) / rowH)));
+    const r = rows[i];
+    band.style('display', null).attr('y', TOP + i * rowH);
+    const k = S.k(el, W);
+    S.tipShow(tip, el, (Number.isFinite(r.v) ? x(r.v) : left) * k, (TOP + i * rowH) * k, r.label, r.tip || []);
+  };
+  S.hit(svg, 0, TOP, W, rows.length * rowH, move, () => { band.style('display', 'none'); S.tipHide(tip); });
+};
+
+dash.draw('c-now', (el) => {
+  if (!S.prep(el, ['gauge_daily'])) return;
+  const rows = S.rows('gauge_daily')
+    .filter((r) => r.date >= S.K.START)
+    .map((r) => ({ date: r.date, t: new Date(r.date), c: S.num(r.close), g: S.num(r.gauge) }))
+    .filter((r) => Number.isFinite(r.c) && Number.isFinite(r.g))
+    .sort((a, b) => a.t - b.t);
+  if (rows.length < 2) return;
+  const W = S.W(el), TOP = 26, H1 = 190, GAP = 28, H2 = 110, XA = 24;
+  const H = TOP + H1 + GAP + H2 + XA, g0 = TOP + H1 + GAP;
+  el.style.minHeight = `${H}px`;
+  const svg = S.svg(el, W, H);
+  const y1 = d3.scaleLinear([0, d3.max(rows, (r) => r.c)], [TOP + H1, TOP]).nice();
+  const y2 = d3.scaleLinear([0, Math.max(S.K.TH, d3.max(rows, (r) => r.g))], [g0 + H2, g0]).nice();
+  const t1 = y1.ticks(4), t2 = y2.ticks(2);
+  const f1 = d3.format(','), f2 = d3.format('d');
+  const left = S.measure(svg, [...t1.map(f1), ...t2.map(f2)]) + 10;
+  const right = S.measure(svg, [S.K.WARN, S.K.TH].map(f2)) + 12;
+  const x = d3.scaleUtc(d3.extent(rows, (r) => r.t), [left, W - right]);
+  t1.forEach((v) => {
+    if (v > 0) svg.append('line').attr('class', 'sx-gl').attr('x1', left).attr('x2', W - right).attr('y1', y1(v)).attr('y2', y1(v));
+    svg.append('text').attr('x', left - 8).attr('y', y1(v)).attr('dy', '0.32em').attr('text-anchor', 'end').text(f1(v));
+  });
+  t2.forEach((v) => {
+    if (v > 0 && v < S.K.WARN) svg.append('line').attr('class', 'sx-gl').attr('x1', left).attr('x2', W - right).attr('y1', y2(v)).attr('y2', y2(v));
+    svg.append('text').attr('x', left - 8).attr('y', y2(v)).attr('dy', '0.32em').attr('text-anchor', 'end').text(f2(v));
+  });
+  [y1(0), y2(0)].forEach((yy) => svg.append('line').attr('class', 'sx-al').attr('x1', left).attr('x2', W - right).attr('y1', yy).attr('y2', yy));
+  [[S.K.WARN, '0.95em'], [S.K.TH, '-0.3em']].forEach(([v, dy]) => {
+    svg.append('line').attr('class', 'sx-ref').attr('x1', left).attr('x2', W - right).attr('y1', y2(v)).attr('y2', y2(v));
+    svg.append('text').attr('x', W - right + 6).attr('y', y2(v)).attr('dy', dy).text(f2(v));
+  });
+  const fmtX = (d) => (d.getUTCMonth() === 0 ? d3.utcFormat('%Y年')(d) : d3.utcFormat('%-m月')(d));
+  let step = 3, xt = x.ticks(d3.utcMonth.every(step));
+  for (;;) {
+    const lw = S.measure(svg, xt.map(fmtX)) + 10;
+    if (xt.length < 2 || x(xt[1]) - x(xt[0]) >= lw || step >= 12) break;
+    step *= 2;
+    xt = x.ticks(d3.utcMonth.every(step));
+  }
+  xt.forEach((d) => {
+    svg.append('line').attr('class', 'sx-al').attr('x1', x(d)).attr('x2', x(d)).attr('y1', y2(0)).attr('y2', y2(0) + 4);
+    svg.append('text').attr('x', x(d)).attr('y', H - 6).attr('text-anchor', 'middle').text(fmtX(d));
+  });
+  svg.append('path').attr('class', 'sx-line').attr('d', d3.line().x((r) => x(r.t)).y((r) => y1(r.c))(rows)).style('stroke', 'var(--sx-acc)');
+  svg.append('path').attr('class', 'sx-line').attr('d', d3.line().x((r) => x(r.t)).y((r) => y2(r.g))(rows)).style('stroke', 'var(--sx-acc)');
+  rows.filter((r) => r.g >= S.K.TH).forEach((r) => svg.append('circle').attr('class', 'sx-ring')
+    .attr('cx', x(r.t)).attr('cy', y2(r.g)).attr('r', 4).style('fill', 'var(--sx-acc)'));
+  const gm = rows[d3.maxIndex(rows, (r) => r.g)];
+  svg.append('text').attr('class', 'sx-ann sx-halo').attr('x', x(gm.t) - 9).attr('y', y2(gm.g)).attr('dy', '0.32em').attr('text-anchor', 'end').text(fx.n1(gm.g));
+  const ip = d3.maxIndex(rows, (r) => r.c);
+  const marks = [{ i: ip, up: true }];
+  if (ip > 0) marks.push({ i: d3.minIndex(rows.slice(0, ip), (r) => r.c), up: false });
+  if (ip < rows.length - 1) marks.push({ i: ip + 1 + d3.minIndex(rows.slice(ip + 1), (r) => r.c), up: false });
+  marks.forEach(({ i, up }) => {
+    const r = rows[i], cx = x(r.t), cy = y1(r.c);
+    svg.append('circle').attr('class', 'sx-ring').attr('cx', cx).attr('cy', cy).attr('r', 4).style('fill', 'var(--sx-acc)');
+    const anchor = cx < left + 48 ? 'start' : cx > W - right - 48 ? 'end' : 'middle';
+    svg.append('text').attr('class', 'sx-ann sx-halo').attr('x', cx).attr('y', up ? cy - 10 : cy + 18).attr('text-anchor', anchor).text(fx.px(r.c));
+  });
+  const hov = svg.append('g').style('display', 'none').style('pointer-events', 'none');
+  const vl = hov.append('line').attr('class', 'sx-cross').attr('y1', TOP).attr('y2', g0 + H2);
+  const c1 = hov.append('circle').attr('class', 'sx-ring').attr('r', 4.5).style('fill', 'var(--sx-acc)');
+  const c2 = hov.append('circle').attr('class', 'sx-ring').attr('r', 4.5).style('fill', 'var(--sx-acc)');
+  const tip = S.tip(el);
+  const bis = d3.bisector((r) => r.t).center;
+  const move = (ev) => {
+    const [px] = d3.pointer(ev, svg.node());
+    const r = rows[bis(rows, x.invert(px))];
+    if (!r) return;
+    const cx = x(r.t), k = S.k(el, W);
+    hov.style('display', null);
+    vl.attr('x1', cx).attr('x2', cx);
+    c1.attr('cx', cx).attr('cy', y1(r.c));
+    c2.attr('cx', cx).attr('cy', y2(r.g));
+    S.tipShow(tip, el, cx * k, y1(r.c) * k, r.date, [
+      { value: fx.px(r.c), label: '費半收盤' },
+      { value: fx.n1(r.g), label: '恐慌度' },
+    ]);
+  };
+  S.hit(svg, left, TOP, W - left - right, H1 + GAP + H2, move, () => { hov.style('display', 'none'); S.tipHide(tip); });
+});
+
+dash.draw('c-hist', (el) => {
+  if (!S.prep(el, ['gauge_daily', 'signals98'])) return;
+  const rows = S.rows('gauge_daily')
+    .map((r) => ({ date: r.date, t: new Date(r.date), g: S.num(r.gauge) }))
+    .filter((r) => Number.isFinite(r.g)).sort((a, b) => a.t - b.t);
+  const sig = S.rows('signals98')
+    .map((r) => ({ date: r.date, t: new Date(r.date), g: S.num(r.gauge), r126: S.num(r.r126), ctx: r.context || '' }))
+    .filter((r) => Number.isFinite(r.g));
+  if (rows.length < 2) return;
+  const W = S.W(el), TOP = 14, PH = 190, XA = 24, H = TOP + PH + XA;
+  el.style.minHeight = `${H}px`;
+  const svg = S.svg(el, W, H);
+  const y = d3.scaleLinear([0, Math.max(S.K.TH, d3.max(rows, (r) => r.g))], [TOP + PH, TOP]).nice();
+  const fy = d3.format('d'), yt = y.ticks(2);
+  const left = S.measure(svg, yt.map(fy)) + 10;
+  const right = S.measure(svg, [fy(S.K.TH)]) + 12;
+  const x = d3.scaleUtc(d3.extent(rows, (r) => r.t), [left, W - right]);
+  yt.forEach((v) => {
+    if (v > 0 && v < S.K.WARN) svg.append('line').attr('class', 'sx-gl').attr('x1', left).attr('x2', W - right).attr('y1', y(v)).attr('y2', y(v));
+    svg.append('text').attr('x', left - 8).attr('y', y(v)).attr('dy', '0.32em').attr('text-anchor', 'end').text(fy(v));
+  });
+  svg.append('line').attr('class', 'sx-al').attr('x1', left).attr('x2', W - right).attr('y1', y(0)).attr('y2', y(0));
+  svg.append('line').attr('class', 'sx-ref').attr('x1', left).attr('x2', W - right).attr('y1', y(S.K.TH)).attr('y2', y(S.K.TH));
+  svg.append('text').attr('x', W - right + 6).attr('y', y(S.K.TH)).attr('dy', '0.32em').text(fy(S.K.TH));
+  const fYear = d3.utcFormat('%Y');
+  const [d0, d1] = x.domain();
+  const span = (d1 - d0) / (365.25 * 864e5);
+  const lw = S.measure(svg, [fYear(d0)]) + 14;
+  const plotW = W - left - right;
+  let step = 1;
+  while ((span / step) * lw > plotW && step < 50) step = step === 1 ? 2 : step === 2 ? 5 : step * 2;
+  x.ticks(d3.utcYear.every(step)).forEach((d) => {
+    svg.append('line').attr('class', 'sx-al').attr('x1', x(d)).attr('x2', x(d)).attr('y1', y(0)).attr('y2', y(0) + 4);
+    svg.append('text').attr('x', x(d)).attr('y', H - 6).attr('text-anchor', 'middle').text(fYear(d));
+  });
+  svg.append('path').attr('class', 'sx-line sx-thin').attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.g))(rows)).style('stroke', 'var(--cds-chart-muted)');
+  sig.forEach((s) => svg.append('circle').attr('class', 'sx-ring').attr('cx', x(s.t)).attr('cy', y(s.g)).attr('r', 4.5).style('fill', 'var(--sx-acc)'));
+  const hov = svg.append('g').style('display', 'none').style('pointer-events', 'none');
+  const vl = hov.append('line').attr('class', 'sx-cross').attr('y1', TOP).attr('y2', TOP + PH);
+  const dot = hov.append('circle').attr('class', 'sx-ring').attr('r', 6);
+  const tip = S.tip(el);
+  const bis = d3.bisector((r) => r.t).center;
+  const move = (ev) => {
+    const [px] = d3.pointer(ev, svg.node());
+    const k = S.k(el, W);
+    let best = null, bd = Infinity;
+    sig.forEach((s) => { const dd = Math.abs(x(s.t) - px); if (dd < bd) { bd = dd; best = s; } });
+    hov.style('display', null);
+    if (best && bd <= 12) {
+      const cx = x(best.t);
+      vl.attr('x1', cx).attr('x2', cx);
+      dot.attr('cx', cx).attr('cy', y(best.g)).style('fill', 'var(--sx-acc)');
+      S.tipShow(tip, el, cx * k, y(best.g) * k, `${best.date} ${best.ctx}`.trim(), [
+        { value: fx.n1(best.g), label: '恐慌度' },
+        { value: Number.isFinite(best.r126) ? fx.pct(best.r126) : '未滿半年', label: '半年後報酬' },
+      ]);
+      return;
+    }
+    const r = rows[bis(rows, x.invert(px))];
+    if (!r) return;
+    const cx = x(r.t);
+    vl.attr('x1', cx).attr('x2', cx);
+    dot.attr('cx', cx).attr('cy', y(r.g)).style('fill', 'var(--cds-chart-muted)');
+    S.tipShow(tip, el, cx * k, y(r.g) * k, r.date, [{ value: fx.n1(r.g), label: '恐慌度' }]);
+  };
+  S.hit(svg, left, TOP, plotW, PH, move, () => { hov.style('display', 'none'); S.tipHide(tip); });
+});
+
+dash.draw('c-mean', (el) => {
+  if (!S.prep(el, ['signal_summary', 'signals98'])) return;
+  const sig = S.rows('signals98');
+  const rows = S.rows('signal_summary')
+    .map((r) => ({ days: S.num(r.days), label: r.horizon, v: S.num(r.mean), b: S.num(r.base_mean), med: S.num(r.median), lo: S.num(r.min), hi: S.num(r.max) }))
+    .filter((r) => Number.isFinite(r.days)).sort((a, b) => a.days - b.days)
+    .map((r) => ({
+      ...r,
+      pts: sig.map((s) => S.num(s[`r${r.days}`])).filter(Number.isFinite),
+      tip: [
+        { value: fx.pct(r.v), label: '訊號後平均', color: 'var(--sx-acc)' },
+        { value: fx.pct(r.med), label: '訊號後中位數' },
+        { value: `${fx.pct(r.lo)}～${fx.pct(r.hi)}`, label: '最差～最好' },
+        { value: fx.pct(r.b), label: '平常平均', color: 'var(--cds-chart-muted)' },
+      ],
+    }));
+  if (!rows.length) return;
+  const all = rows.flatMap((r) => [r.v, r.b, ...r.pts]).filter(Number.isFinite);
+  S.dumb(el, rows, { domain: [Math.min(0, d3.min(all)), Math.max(0, d3.max(all))], tick: S.tickPct, val: fx.pct, ref: 0 });
+});
+
+dash.draw('c-win', (el) => {
+  if (!S.prep(el, ['signal_summary'])) return;
+  const rows = S.rows('signal_summary')
+    .map((r) => ({ days: S.num(r.days), label: r.horizon, v: S.num(r.win_rate), b: S.num(r.base_win) }))
+    .filter((r) => Number.isFinite(r.days)).sort((a, b) => a.days - b.days)
+    .map((r) => ({ ...r, tip: [
+      { value: fx.pctu(r.v), label: '訊號後勝率', color: 'var(--sx-acc)' },
+      { value: fx.pctu(r.b), label: '平常勝率', color: 'var(--cds-chart-muted)' },
+    ] }));
+  if (!rows.length) return;
+  S.dumb(el, rows, { domain: [0, 100], tick: S.tickPctU, val: fx.pctu, ref: S.K.HALF });
+});
+
+dash.draw('c-tw', (el) => {
+  if (!S.prep(el, ['taiwan'])) return;
+  const all = S.rows('taiwan');
+  const win = el.dataset.metric === 'win';
+  const rows = all.filter((r) => r.series === el.dataset.series)
+    .map((r) => ({
+      days: S.num(r.days), label: r.horizon,
+      v: S.num(win ? r.win_rate : r.mean), b: S.num(win ? r.base_win : r.base_mean),
+      tip: [
+        { value: fx.pct(S.num(r.mean)), label: '訊號後平均', color: 'var(--sx-acc)' },
+        { value: fx.pct(S.num(r.median)), label: '訊號後中位數' },
+        { value: fx.pctu(S.num(r.win_rate)), label: '訊號後勝率' },
+        { value: fx.pct(S.num(r.base_mean)), label: '平常平均', color: 'var(--cds-chart-muted)' },
+        { value: fx.pctu(S.num(r.base_win)), label: '平常勝率' },
+      ],
+    }))
+    .filter((r) => Number.isFinite(r.days)).sort((a, b) => a.days - b.days);
+  if (!rows.length) return;
+  if (win) {
+    const texts = all.flatMap((r) => [fx.pctu(S.num(r.win_rate)), fx.pctu(S.num(r.base_win))]);
+    S.dumb(el, rows, { domain: [0, 100], tick: S.tickPctU, val: fx.pctu, ref: S.K.HALF, rowH: 28, measureTexts: texts });
+    return;
+  }
+  const ext = all.flatMap((r) => [S.num(r.mean), S.num(r.base_mean)]).filter(Number.isFinite);
+  const texts = all.flatMap((r) => [fx.pct(S.num(r.mean)), fx.pct(S.num(r.base_mean))]);
+  S.dumb(el, rows, { domain: [Math.min(0, d3.min(ext)), Math.max(0, d3.max(ext))], tick: S.tickPct, val: fx.pct, ref: 0, rowH: 28, measureTexts: texts });
+});
+
+dash.draw('c-paths', (el) => {
+  if (!S.prep(el, ['first98_paths'])) return;
+  const pts = S.rows('first98_paths')
+    .map((r) => ({ ev: r.event || '', out: r.outcome || '', d: S.num(r.day), v: S.num(r.value) }))
+    .filter((p) => Number.isFinite(p.d) && Number.isFinite(p.v));
+  const groups = d3.groups(pts, (p) => p.ev).map(([ev, ps]) => ({ ev, out: ps[0].out, ps: ps.sort((a, b) => a.d - b.d) }));
+  if (!groups.length) return;
+  const NOW = '這次';
+  const col = (o) => (o === 'V 型反彈' ? 'var(--sx-A)' : o === '長空頭' ? 'var(--sx-B)' : 'var(--color-fg)');
+  const last = (g) => g.ps[g.ps.length - 1];
+  const lab = (g) => `${g.out === NOW ? g.out : g.ev.slice(0, 4)} ${fx.n1(last(g).v)}`;
+  const W = S.W(el), TOP = 14, PH = 236, XA = 24, H = TOP + PH + XA;
+  el.style.minHeight = `${H}px`;
+  const svg = S.svg(el, W, H);
+  const vs = pts.map((p) => p.v);
+  const y = d3.scaleLinear([Math.min(S.K.BASE, d3.min(vs)), Math.max(S.K.BASE, d3.max(vs))], [TOP + PH, TOP]).nice();
+  const fy = d3.format('d'), yt = y.ticks(5);
+  const left = S.measure(svg, yt.map(fy)) + 10;
+  const hist = groups.filter((g) => g.out !== NOW);
+  const right = S.measure(svg, hist.map(lab), 'sx-ann') + 22;
+  const dmax = d3.max(pts, (p) => p.d);
+  const x = d3.scaleLinear([0, dmax], [left, W - right]);
+  const plotW = W - left - right;
+  yt.forEach((v) => {
+    svg.append('line').attr('class', 'sx-gl').attr('x1', left).attr('x2', W - right).attr('y1', y(v)).attr('y2', y(v));
+    svg.append('text').attr('x', left - 8).attr('y', y(v)).attr('dy', '0.32em').attr('text-anchor', 'end').text(fy(v));
+  });
+  svg.append('line').attr('class', 'sx-al').attr('x1', left).attr('x2', W - right).attr('y1', TOP + PH).attr('y2', TOP + PH);
+  svg.append('line').attr('class', 'sx-ref').attr('x1', left).attr('x2', W - right).attr('y1', y(S.K.BASE)).attr('y2', y(S.K.BASE));
+  x.ticks(Math.max(2, Math.floor(plotW / 64))).forEach((t) => {
+    svg.append('line').attr('class', 'sx-al').attr('x1', x(t)).attr('x2', x(t)).attr('y1', TOP + PH).attr('y2', TOP + PH + 4);
+    svg.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(fy(t));
+  });
+  const line = d3.line().x((p) => x(p.d)).y((p) => y(p.v));
+  hist.forEach((g) => svg.append('path').attr('class', 'sx-line').attr('d', line(g.ps)).style('stroke', col(g.out)));
+  const GAPY = 13;
+  const labs = hist.map((g) => ({ g, x: x(last(g).d), y0: y(last(g).v) })).sort((a, b) => a.y0 - b.y0);
+  labs.forEach((l, i) => { l.y = i ? Math.max(l.y0, labs[i - 1].y + GAPY) : Math.max(l.y0, TOP); });
+  for (let i = labs.length - 1; i >= 0; i -= 1) {
+    const lim = i === labs.length - 1 ? TOP + PH : labs[i + 1].y - GAPY;
+    if (labs[i].y > lim) labs[i].y = lim;
+  }
+  labs.forEach((l) => {
+    svg.append('circle').attr('class', 'sx-ring').attr('cx', l.x).attr('cy', l.y0).attr('r', 3.5).style('fill', col(l.g.out));
+    if (Math.abs(l.y - l.y0) > 1.5) svg.append('line').attr('class', 'sx-lead').attr('x1', l.x + 4).attr('y1', l.y0).attr('x2', l.x + 10).attr('y2', l.y);
+    svg.append('text').attr('class', 'sx-ann').attr('x', l.x + 12).attr('y', l.y).attr('dy', '0.32em').text(lab(l.g));
+  });
+  groups.filter((g) => g.out === NOW).forEach((g) => {
+    svg.append('path').attr('class', 'sx-line sx-strong').attr('d', line(g.ps)).style('stroke', col(g.out));
+    g.ps.forEach((p) => svg.append('circle').attr('class', 'sx-ring').attr('cx', x(p.d)).attr('cy', y(p.v)).attr('r', 4).style('fill', col(g.out)));
+    const p = last(g);
+    svg.append('text').attr('class', 'sx-ann sx-halo').attr('x', x(p.d) + 8).attr('y', y(p.v) - 10).text(lab(g));
+  });
+  const hov = svg.append('g').style('display', 'none').style('pointer-events', 'none');
+  const vl = hov.append('line').attr('class', 'sx-cross').attr('y1', TOP).attr('y2', TOP + PH);
+  const tip = S.tip(el);
+  const move = (ev) => {
+    const [px] = d3.pointer(ev, svg.node());
+    const d = Math.max(0, Math.min(dmax, Math.round(x.invert(px))));
+    const cx = x(d), k = S.k(el, W);
+    hov.style('display', null);
+    vl.attr('x1', cx).attr('x2', cx);
+    const lines = groups.map((g) => ({ g, p: g.ps.find((q) => q.d === d) })).filter((o) => o.p)
+      .sort((a, b) => b.p.v - a.p.v)
+      .map((o) => ({ value: fx.n1(o.p.v), label: o.g.ev, color: col(o.g.out) }));
+    S.tipShow(tip, el, cx * k, TOP * k, `訊號後第 ${d} 個交易日`, lines);
+  };
+  S.hit(svg, left, TOP, plotW, PH, move, () => { hov.style('display', 'none'); S.tipHide(tip); });
+});
+
+dash.draw('c-scatter', (el) => {
+  if (!S.prep(el, ['analogs'])) return;
+  const all = S.rows('analogs').map((r) => ({
+    date: r.date || '', ctx: r.context || '', era: r.era || '',
+    x: S.num(r.spx_dd), y: S.num(r.further_drop), r252: S.num(r.r252), dist: S.num(r.distance),
+  }));
+  const pts = all.filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y));
+  const now = all.find((p) => p.dist === 0 && Number.isFinite(p.x)) || null;
+  if (!pts.length) return;
+  const OLD = '2005 年以前';
+  const col = (e) => (e === OLD ? 'var(--sx-acc)' : 'var(--cds-chart-muted)');
+  const W = S.W(el), TOP = 24, PH = 240, XA = 24, H = TOP + PH + XA;
+  el.style.minHeight = `${H}px`;
+  const svg = S.svg(el, W, H);
+  const y = d3.scaleLinear([Math.min(0, d3.min(pts, (p) => p.y)), 0], [TOP + PH, TOP]).nice();
+  const yt = y.ticks(4);
+  const left = S.measure(svg, yt.map(S.tickPct)) + 10, right = 14;
+  const xs = pts.map((p) => p.x).concat(now ? [now.x] : [], [-S.K.SPLIT]);
+  const x = d3.scaleLinear([Math.min(0, d3.min(xs)), 0], [left, W - right]).nice();
+  const plotW = W - left - right;
+  const zx = x(-S.K.SPLIT);
+  svg.append('rect').attr('class', 'sx-zone').attr('x', zx).attr('y', TOP).attr('width', Math.max(0, x(0) - zx)).attr('height', PH);
+  yt.forEach((v) => {
+    svg.append('line').attr('class', v === 0 ? 'sx-al' : 'sx-gl').attr('x1', left).attr('x2', W - right).attr('y1', y(v)).attr('y2', y(v));
+    svg.append('text').attr('x', left - 8).attr('y', y(v)).attr('dy', '0.32em').attr('text-anchor', 'end').text(S.tickPct(v));
+  });
+  x.ticks(Math.max(2, Math.min(6, Math.floor(plotW / 60)))).forEach((v) => {
+    svg.append('line').attr('class', v === 0 ? 'sx-al' : 'sx-gl').attr('x1', x(v)).attr('x2', x(v)).attr('y1', TOP).attr('y2', TOP + PH);
+    svg.append('text').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(S.tickPct(v));
+  });
+  const boxes = pts.map((p) => ({ x0: x(p.x) - 7, x1: x(p.x) + 7, y0: y(p.y) - 7, y1: y(p.y) + 7 }));
+  const zoneText = svg.append('text').attr('x', x(0) - 6).attr('y', TOP + PH - 8).attr('text-anchor', 'end').text(`標普跌不到 ${S.K.SPLIT}%`);
+  const zw = S.measure(svg, [zoneText.text()]);
+  boxes.push({ x0: x(0) - 6 - zw, x1: x(0) - 6, y0: TOP + PH - 20, y1: TOP + PH - 4 });
+  if (now) {
+    const nx = x(now.x);
+    svg.append('line').attr('class', 'sx-ref').attr('x1', nx).attr('x2', nx).attr('y1', TOP).attr('y2', TOP + PH);
+    const t = `${now.ctx} ${fx.pct(now.x)}`;
+    const tw = S.measure(svg, [t], 'sx-ann');
+    const anchor = nx + tw / 2 > W - 2 ? 'end' : nx - tw / 2 < left ? 'start' : 'middle';
+    svg.append('text').attr('class', 'sx-ann').attr('x', nx).attr('y', TOP - 8).attr('text-anchor', anchor).text(t);
+  }
+  pts.forEach((p) => svg.append('circle').attr('class', 'sx-ring').attr('cx', x(p.x)).attr('cy', y(p.y)).attr('r', 5.5).style('fill', col(p.era)));
+  const clash = (b) => boxes.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
+  const offsets = [[9, 0, 'start'], [-9, 0, 'end'], [0, -12, 'middle'], [0, 13, 'middle'], [8, -10, 'start'], [-8, -10, 'end'], [8, 11, 'start'], [-8, 11, 'end']];
+  pts.slice().sort((a, b) => b.y - a.y).forEach((p) => {
+    const t = svg.append('text').attr('class', 'sx-ann sx-halo').text(p.date.slice(0, 4));
+    const node = t.node();
+    const w = (node.getComputedTextLength && node.getComputedTextLength()) || 28;
+    let pick = null;
+    offsets.some(([dx, dy, an]) => {
+      const cx = x(p.x) + dx, cy = y(p.y) + dy;
+      const x0 = an === 'start' ? cx : an === 'end' ? cx - w : cx - w / 2;
+      const b = { x0, x1: x0 + w, y0: cy - 6, y1: cy + 6 };
+      if (b.x0 < left || b.x1 > W - 2 || b.y0 < TOP - 14 || b.y1 > TOP + PH) return false;
+      if (clash(b)) return false;
+      pick = { cx, cy, an, b };
+      return true;
+    });
+    if (!pick) {
+      const cx = x(p.x) + 9, cy = y(p.y);
+      pick = { cx, cy, an: 'start', b: { x0: cx, x1: cx + w, y0: cy - 6, y1: cy + 6 } };
+    }
+    t.attr('x', pick.cx).attr('y', pick.cy).attr('dy', '0.32em').attr('text-anchor', pick.an);
+    boxes.push(pick.b);
+  });
+  const ring = svg.append('circle').attr('class', 'sx-hl').attr('r', 9).style('display', 'none').style('pointer-events', 'none');
+  const tip = S.tip(el);
+  const move = (ev) => {
+    const [px, py] = d3.pointer(ev, svg.node());
+    let best = null, bd = Infinity;
+    pts.forEach((p) => { const dd = Math.hypot(x(p.x) - px, y(p.y) - py); if (dd < bd) { bd = dd; best = p; } });
+    if (!best || bd > 24) { ring.style('display', 'none'); S.tipHide(tip); return; }
+    const k = S.k(el, W);
+    ring.style('display', null).attr('cx', x(best.x)).attr('cy', y(best.y));
+    S.tipShow(tip, el, x(best.x) * k, y(best.y) * k, `${best.date} ${best.ctx}`.trim(), [
+      { value: fx.pct(best.x), label: '當時標普跌幅' },
+      { value: fx.pct(best.y), label: '之後再跌' },
+      { value: Number.isFinite(best.r252) ? fx.pct(best.r252) : '—', label: '一年後' },
+      { value: best.era, label: '' },
+    ]);
+  };
+  S.hit(svg, left, TOP, plotW, PH, move, () => { ring.style('display', 'none'); S.tipHide(tip); });
+});
+
+S.inks = (el, colors) => {
+  const probe = document.createElement('span');
+  el.append(probe);
+  const cv = document.createElement('canvas');
+  cv.width = 1;
+  cv.height = 1;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const lin = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+  const out = colors.map((c) => {
+    probe.style.color = c;
+    const cs = getComputedStyle(probe).color;
+    if (!ctx) return '#ffffff';
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = '#808080';
+    ctx.fillStyle = cs;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) > 0.2 ? '#141414' : '#ffffff';
+  });
+  probe.remove();
+  return out;
+};
+
+dash.draw('c-judges', (el) => {
+  if (!S.prep(el, ['judges', 'judge_avg'])) return;
+  const keys = ['A', 'C', 'B'];
+  const col = { A: 'var(--sx-A)', B: 'var(--sx-B)', C: 'var(--sx-C)' };
+  const mk = (r, avg) => ({ name: r.model || '', A: S.num(r.A), B: S.num(r.B), C: S.num(r.C), conf: r.confidence || '', avg });
+  const rows = [...S.rows('judges').map((r) => mk(r, false)), ...S.rows('judge_avg').map((r) => mk(r, true))];
+  if (!rows.length) return;
+  const card = el.closest('.sx-card');
+  const legendText = (k) => {
+    const n = card ? card.querySelector(`[data-sc="${k}"]`) : null;
+    return (n && n.textContent.trim()) || k;
+  };
+  const W = S.W(el), rowH = 30, barH = 18, TOP = 2, SEP = 10, XA = 22;
+  const yr = (i) => TOP + i * rowH + (rows[i].avg ? SEP : 0);
+  const H = yr(rows.length - 1) + rowH + XA;
+  el.style.minHeight = `${H}px`;
+  const svg = S.svg(el, W, H);
+  const band = svg.append('rect').attr('class', 'sx-band').attr('x', 0).attr('width', W).attr('height', rowH).style('display', 'none');
+  const left = S.measure(svg, rows.map((r) => r.name), 'sx-tv') + 12;
+  const sum = (r) => keys.reduce((s, k) => s + (Number.isFinite(r[k]) ? r[k] : 0), 0);
+  const top = d3.max(rows, sum) || 1;
+  const right = Math.ceil(S.measure(svg, [S.tickPctU(top)]) / 2) + 4;
+  const x = d3.scaleLinear([0, top], [left, W - right]);
+  const yEnd = yr(rows.length - 1) + rowH;
+  x.ticks(4).forEach((t) => {
+    svg.append('line').attr('class', 'sx-gl').attr('x1', x(t)).attr('x2', x(t)).attr('y1', TOP).attr('y2', yEnd);
+    svg.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(S.tickPctU(t));
+  });
+  const ink = S.inks(el, keys.map((k) => col[k]));
+  rows.forEach((r, i) => {
+    const yc = yr(i) + rowH / 2;
+    svg.append('text').attr('class', r.avg ? 'sx-tv' : null).attr('x', left - 10).attr('y', yc).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.name);
+    let acc = 0;
+    keys.forEach((k, j) => {
+      const v = Number.isFinite(r[k]) ? r[k] : 0;
+      if (v <= 0) return;
+      const x0 = x(acc);
+      acc += v;
+      const w = Math.max(0, x(acc) - x0 - 2);
+      svg.append('rect').attr('x', x0).attr('y', yc - barH / 2).attr('width', w).attr('height', barH).attr('rx', 3).style('fill', col[k]);
+      const t = fx.pctk(v);
+      if (S.measure(svg, [t]) + 8 <= w) {
+        svg.append('text').attr('x', x0 + 4).attr('y', yc).attr('dy', '0.32em').style('fill', ink[j]).text(t);
+      }
+    });
+  });
+  const tip = S.tip(el);
+  const move = (ev) => {
+    const [, py] = d3.pointer(ev, svg.node());
+    let i = rows.length - 1;
+    for (let j = 0; j < rows.length; j += 1) { if (py < yr(j) + rowH) { i = j; break; } }
+    const r = rows[i];
+    band.style('display', null).attr('y', yr(i));
+    const lines = keys.map((k) => ({ value: fx.pctk(r[k]), label: legendText(k), color: col[k] }));
+    if (r.conf) lines.push({ value: r.conf, label: '信心' });
+    S.tipShow(tip, el, x(sum(r) / 2) * S.k(el, W), yr(i) * S.k(el, W), r.name, lines);
+  };
+  S.hit(svg, 0, TOP, W, yEnd - TOP, move, () => { band.style('display', 'none'); S.tipHide(tip); });
+});
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => setTimeout(() => {
+    ['c-now', 'c-hist', 'c-mean', 'c-win', 'c-tw', 'c-paths', 'c-scatter', 'c-judges'].forEach((n) => {
+      try { dash.draw(n); } catch (e) { /* redraw after fonts is a nicety */ }
+    });
+  }, 0));
+}
+</script>
+
+<script>
+// Tables: each <tbody> is a drawing; its columns follow the <th data-field> in the head.
+const T = window.SX;
+const tCols = (tb) => {
+  const table = tb.closest('table');
+  return table ? [...table.querySelectorAll('thead th')].map((th) => th.dataset.field || '') : [];
+};
+const tOpen = (tb, ids) => {
+  const st = T.state(ids);
+  tb.replaceChildren();
+  if (st === 'error') {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = Math.max(1, tCols(tb).length);
+    T.failed(td);
+    tr.append(td);
+    tb.append(tr);
+  }
+  return st === 'ok';
+};
+const tPut = (td, raw, spec) => {
+  if (spec.left) td.classList.add('sx-l');
+  if (raw == null || raw === '') {
+    td.textContent = '—';
+    td.classList.add('sx-na');
+    return;
+  }
+  td.textContent = T.fmt(spec.f, raw);
+  const v = T.num(raw);
+  if (spec.tone && Number.isFinite(v) && v !== 0) td.classList.add(v > 0 ? 'sx-pos' : 'sx-neg');
+};
+const tByOrder = (rows) => rows.slice().sort((a, b) => T.num(a.order) - T.num(b.order));
+const TXT = { f: 'raw', left: true };
+
+const SIG_COLS = {
+  date: TXT, context: TXT, gauge: { f: 'n1' }, dd_1y: { f: 'pct' },
+  r5: { f: 'pct', tone: true }, r10: { f: 'pct', tone: true }, r20: { f: 'pct', tone: true },
+  r63: { f: 'pct', tone: true }, r126: { f: 'pct', tone: true },
+  worst20: { f: 'pct', tone: true }, worst63: { f: 'pct', tone: true }, first_in_wave: { f: 'raw' },
+};
+dash.draw('t-signals', (tb) => {
+  if (!tOpen(tb, ['signals98'])) return;
+  const fields = tCols(tb);
+  T.rows('signals98').forEach((r) => {
+    const tr = document.createElement('tr');
+    if (Number(r.first_in_wave) === 1) tr.className = 'sx-first';
+    fields.forEach((f) => {
+      const td = document.createElement('td');
+      tPut(td, r[f], SIG_COLS[f] || TXT);
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+});
+
+const AN_COLS = {
+  date: TXT, context: TXT, era: TXT, distance: { f: 'n2' }, dd252: { f: 'pct' }, runup: { f: 'pct' },
+  spx_dd: { f: 'pct' }, r126: { f: 'pct', tone: true }, r252: { f: 'pct', tone: true },
+  further_drop: { f: 'pct' }, oneyear_low: { f: 'pct' }, regain_td: { f: 'int' }, regain_date: { f: 'raw' },
+};
+dash.draw('t-analogs', (tb) => {
+  if (!tOpen(tb, ['analogs'])) return;
+  const fields = tCols(tb);
+  T.rows('analogs').forEach((r) => {
+    const tr = document.createElement('tr');
+    if (T.num(r.distance) === 0) tr.className = 'sx-nowrow';
+    fields.forEach((f) => {
+      const td = document.createElement('td');
+      tPut(td, r[f], AN_COLS[f] || TXT);
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+});
+
+dash.draw('t-dims', (tb) => {
+  if (!tOpen(tb, ['dimensions'])) return;
+  const fields = tCols(tb);
+  tByOrder(T.rows('dimensions')).forEach((r) => {
+    const tr = document.createElement('tr');
+    fields.forEach((f) => {
+      const td = document.createElement('td');
+      const v = r[f] == null ? '' : String(r[f]);
+      if (f === 'dimension' || f === 'order') {
+        tPut(td, v, TXT);
+      } else {
+        td.className = `sx-sc sx-sc-${/^[ABC]$/.test(v) ? v : 'x'}`;
+        td.textContent = v || '—';
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+});
+
+const TILT = { '偏 2025 型': 'sx-t-A', '偏 2000 型': 'sx-t-B', 偏中間型: 'sx-t-C' };
+const CONF = { 三家一致: 'sx-cf3', 兩家: 'sx-cf2', 單一來源: 'sx-cf1' };
+dash.draw('t-facts', (tb) => {
+  if (!tOpen(tb, ['key_facts'])) return;
+  const fields = tCols(tb);
+  tByOrder(T.rows('key_facts')).forEach((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r.order;
+    fields.forEach((f) => {
+      const td = document.createElement('td');
+      td.className = `sx-l sx-f-${f}`;
+      const v = r[f] == null ? '' : String(r[f]);
+      if (f === 'tilt' || f === 'confirmation') {
+        const chip = document.createElement('span');
+        chip.className = f === 'tilt' ? `sx-chip sx-dotc ${TILT[v] || ''}` : `sx-chip ${CONF[v] || ''}`;
+        chip.textContent = v || '—';
+        td.append(chip);
+      } else {
+        td.textContent = v || '—';
+      }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+});
+
+dash.draw('t-watch', (tb) => {
+  if (!tOpen(tb, ['watch'])) return;
+  const fields = tCols(tb);
+  tByOrder(T.rows('watch')).forEach((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r.order;
+    fields.forEach((f) => {
+      const td = document.createElement('td');
+      const side = f === 'toward_2025' ? ' sx-to-A' : f === 'toward_2000' ? ' sx-to-B' : '';
+      td.className = `sx-l sx-f-${f}${side}`;
+      td.textContent = r[f] == null || r[f] === '' ? '—' : String(r[f]);
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+});
+
+// Text tables whose key column is shown as is: scenarios (item) and outlook (model).
+const tText = (id) => (tb) => {
+  if (!tOpen(tb, [id])) return;
+  const fields = tCols(tb);
+  T.rows(id).forEach((r) => {
+    const tr = document.createElement('tr');
+    fields.forEach((f) => {
+      const td = document.createElement('td');
+      td.className = `sx-l sx-f-${f}`;
+      td.textContent = r[f] == null || r[f] === '' ? '—' : String(r[f]);
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+};
+dash.draw('t-scen', tText('scenarios'));
+dash.draw('t-outlook', tText('outlook'));
+</script>
+
+<footer class="site-foot">這是固定時間點的靜態快照，不會每天自動更新；資料日期以頁首「最後一筆收盤」為準。只供研究參考，不是投資建議。</footer>
+</div>
+</body>
+</html>
