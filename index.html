@@ -148,12 +148,12 @@
 <header class="sx-head" id="sx-top">
   <h1 class="sx-title" id="sx-title">費半恐慌度判讀</h1>
   <p class="sx-lede" id="sx-takeaway"><b class="sx-v" data-draw="v" data-source="bear_status" data-field="signal_date" data-where="series=費半">—</b> 費半恐慌度升到 <b class="sx-v" data-draw="v" data-source="signals98" data-field="gauge" data-where="date=2026-11-05" data-fmt="n1">—</b>、距高點 <b class="sx-v" data-draw="v" data-source="bear_status" data-field="signal_drawdown" data-where="series=費半" data-fmt="pct">—</b>；五家模型平均：中間型 <b class="sx-v" data-draw="v" data-source="judge_avg" data-field="C" data-row="0" data-fmt="pctu">—</b>、2025 型 <b class="sx-v" data-draw="v" data-source="judge_avg" data-field="A" data-row="0" data-fmt="pctu">—</b>、2000 型 <b class="sx-v" data-draw="v" data-source="judge_avg" data-field="B" data-row="0" data-fmt="pctu">—</b>（<a class="sx-jump" href="#sx-scen" data-sx-go="sx-scen">A、B、C 是什麼</a>），都認為最可能是再跌一段、一年多才收復的中間型修正。</p>
-  <p class="sx-cap" id="sx-asof">最後一筆收盤：<span data-draw="v" data-source="gauge_latest" data-field="date" data-row="0">—</span>。快照日 2026-11-07，之後不再更新，文中日程與「現況」都以當時為準。只供研究參考，不是投資建議。</p>
+  <p class="sx-cap" id="sx-asof">最後一筆收盤：<span data-draw="v" data-source="gauge_latest" data-field="date" data-row="0">—</span>。收盤、恐慌度、訊號與統計每天收盤後自動更新；五家模型判讀、三種情境與「接下來要看的事」是 2026-11-07 的看法，沒有跟著更新。只供研究參考，不是投資建議。</p>
 </header>
 
 <section class="sx-sec" id="sx-now" aria-labelledby="sx-now-h">
-  <h2 class="sx-h2" id="sx-now-h" data-sx-link>現況：費半、台股都已跌入熊市，美股大盤跌得少</h2>
-  <p class="sx-note" id="sx-now-note">跌幅是最新收盤相對前波最高收盤；跌超過 <span data-draw="k" data-k="BEAR">—</span>% 的以紅字標示。</p>
+  <h2 class="sx-h2" id="sx-now-h" data-sx-link>現況：各指數離一年內最高收盤多遠</h2>
+  <p class="sx-note" id="sx-now-note">跌幅是最新收盤相對一年內最高收盤；跌超過 <span data-draw="k" data-k="BEAR">—</span>% 的以紅字標示。</p>
   <div class="sx-tiles" id="sx-tiles">
     <div class="sx-tile" id="sx-tile-sox">
       <div class="sx-tile-k">費半</div>
@@ -214,7 +214,7 @@
   <p class="sx-note" id="sx-after-note">但走完半年的 <b class="sx-v" data-draw="v" data-source="signal_count" data-field="done" data-row="0" data-fmt="int">—</b> 次訊號只來自 <b class="sx-v" data-draw="v" data-source="signal_count" data-field="waves" data-row="0" data-fmt="int">—</b> 段行情，樣本很小；第一次到 <span data-draw="k" data-k="TH">—</span> 之後，有的 V 型反彈，有的變成長空頭。</p>
   <div class="sx-card" id="sx-sig-card">
     <h3 class="sx-h3" id="sx-sig-h">每一次到 <span data-draw="k" data-k="TH">—</span> 之後</h3>
-    <p class="sx-cap">收盤到收盤的報酬；<span class="sx-mark" aria-hidden="true"></span> 標記的列是該段行情第一次到 <span data-draw="k" data-k="TH">—</span>；這次還沒有後續資料。</p>
+    <p class="sx-cap">收盤到收盤的報酬；<span class="sx-mark" aria-hidden="true"></span> 標記的列是該段行情第一次到 <span data-draw="k" data-k="TH">—</span>；這次的後續報酬每天補上，走完半年才算進上面的平均。</p>
     <div class="sx-tbox">
       <table class="sx-table sx-sticky sx-sig" id="sx-sig-table" data-source="signals98" data-row-key="date">
         <thead><tr>
@@ -254,7 +254,7 @@
   </div>
   <div class="sx-card" id="sx-paths-card">
     <h3 class="sx-h3" id="sx-paths-h">第一次到 <span data-draw="k" data-k="TH">—</span> 之後半年：<b class="sx-v" data-draw="v" data-source="wave_split" data-field="n" data-where="outcome=V 型反彈" data-fmt="int">—</b> 次 V 型反彈、<b class="sx-v" data-draw="v" data-source="wave_split" data-field="n" data-where="outcome=長空頭" data-fmt="int">—</b> 次長空頭</h3>
-    <p class="sx-cap">以訊號日收盤＝<span data-draw="k" data-k="BASE">—</span>；橫軸是訊號後第幾個交易日；這次只有剛開始的一小段。</p>
+    <p class="sx-cap">以訊號日收盤＝<span data-draw="k" data-k="BASE">—</span>；橫軸是訊號後第幾個交易日；這次的線每天延長，畫到滿半年為止。</p>
     <div class="sx-legend">
       <span class="sx-key"><span class="sx-sw sx-ln sx-c-A"></span>V 型反彈（像 2025 型）</span>
       <span class="sx-key"><span class="sx-sw sx-ln sx-c-B"></span>長空頭（像 2000 型）</span>
@@ -333,7 +333,7 @@
 
 <section class="sx-sec" id="sx-judge" aria-labelledby="sx-judge-h">
   <h2 class="sx-h2" id="sx-judge-h" data-sx-link>五家模型共識：都偏中間型，平均 <b class="sx-v" data-draw="v" data-source="judge_avg" data-field="C" data-row="0" data-fmt="pctu">—</b></h2>
-  <p class="sx-note" id="sx-judge-note">先看三種情境差在哪裡，再看五家各給的機率；五家讀的是同一份證據包，答案並不獨立。</p>
+  <p class="sx-note" id="sx-judge-note">這一段是 2026-11-07 的判讀，之後沒有重跑。先看三種情境差在哪裡，再看五家各給的機率；五家讀的是同一份證據包，答案並不獨立。</p>
   <div class="sx-card" id="sx-scen" data-sx-link>
     <h3 class="sx-h3" id="sx-scen-h">A、B、C 三種情境是什麼</h3>
     <p class="sx-cap">由溫和到嚴重排列；「再跌」與「回到前高」是相似時間點表中各例子實際的走勢。</p>
@@ -461,7 +461,7 @@
       <li>樣本很小：走完半年的 <span data-draw="v" data-source="signal_count" data-field="done" data-row="0" data-fmt="int">—</span> 次訊號只來自 <span data-draw="v" data-source="signal_count" data-field="waves" data-row="0" data-fmt="int">—</span> 段行情，加上這次也才 <span data-draw="v" data-source="signal_count" data-field="waves_all" data-row="0" data-fmt="int">—</span> 段，平均數很容易被一兩次左右。</li>
       <li>五家模型讀的是同一份證據包，答案並不獨立；三選一時，模型也容易偏向中間選項。</li>
       <li>過去的報酬不代表未來；恐慌度是重建值，不是原發布者的數字。</li>
-      <li>資料截至 2026-11-07，最後一筆收盤是 <span data-draw="v" data-source="gauge_latest" data-field="date" data-row="0">—</span>。只供研究參考，不是投資建議。</li>
+      <li>數字每天收盤後更新（模型判讀停在 2026-11-07），最後一筆收盤是 <span data-draw="v" data-source="gauge_latest" data-field="date" data-row="0">—</span>。只供研究參考，不是投資建議。</li>
     </ul>
   </div>
 </details>
@@ -1427,7 +1427,7 @@ dash.draw('t-scen', tText('scenarios'));
 dash.draw('t-outlook', tText('outlook'));
 </script>
 
-<footer class="site-foot">這是固定時間點的靜態快照，不會每天自動更新；資料日期以頁首「最後一筆收盤」為準。只供研究參考，不是投資建議。</footer>
+<footer class="site-foot">收盤數字每天自動更新，模型判讀停在 2026-11-07；資料日期以頁首「最後一筆收盤」為準。只供研究參考，不是投資建議。</footer>
 </div>
 <script>(function(){try{var k='sv_t:'+location.pathname,n=Date.now();if(n-(+sessionStorage.getItem(k)||0)<216e5)return;sessionStorage.setItem(k,n);(new Image).src='https://pv-tw-charts.pages.dev/c?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(document.referrer||'')}catch(e){}})();</script></body>
 </html>
